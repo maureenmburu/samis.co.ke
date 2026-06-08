@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>More — SAMIS School Management Software Kenya</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;line-height:1.6;transition:background .35s,color .35s}
+h1,h2,h3,h4{line-height:1.08;font-weight:800;letter-spacing:-.5px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:inherit}
+
+:root{
+  --sky:#1a8fe3;--sky-lt:#38b6ff;--sky-vivid:#0ea5e9;
+  --sky-glow:rgba(26,143,227,.35);--sky-dim:rgba(26,143,227,.14);
+  --green:#18b87a;--green-dim:rgba(24,184,122,.13);
+  --red:#ef4444;--gold:#d4a017;
+  --radius:14px;--radius-lg:20px;
+  --shadow-sky:0 12px 40px rgba(26,143,227,.3);
+}
+[data-theme="dark"]{
+  --bg-page:#060d1a;--bg-2:#0b1933;--bg-3:#0f2244;--bg-4:#162e5c;
+  --card:#0f2244;--text:#e8f2fc;--text-muted:#7aa8cb;--text-dim:#3a5c7a;
+  --border:rgba(26,143,227,.15);--border-l:rgba(26,143,227,.3);--border-w:rgba(255,255,255,.07);
+  --nav-bg:rgba(6,13,26,.88);--ticker-bg:#0b1933;--input-bg:#162e5c;--shadow:0 8px 32px rgba(0,0,0,.5);
+  --hero-from:#060d1a;--hero-mid:#0b1933;--hero-to:#0f2244;--hero-glow:rgba(26,143,227,.18);
+  --grid-line:rgba(26,143,227,.05);--topbar-from:#0f2244;--topbar-to:#1a8fe3;
+}
+[data-theme="light"]{
+  --bg-page:#f0f6ff;--bg-2:#dbeeff;--bg-3:#ffffff;--bg-4:#c8e2f7;
+  --card:#ffffff;--text:#060d1a;--text-muted:#1a4a6e;--text-dim:#4a7fa0;
+  --border:rgba(26,143,227,.2);--border-l:rgba(26,143,227,.4);--border-w:rgba(26,143,227,.1);
+  --nav-bg:rgba(240,246,255,.92);--ticker-bg:#dbeeff;--input-bg:#e8f4fd;--shadow:0 8px 32px rgba(26,143,227,.1);
+  --hero-from:#f0f6ff;--hero-mid:#dbeeff;--hero-to:#c8e2f7;--hero-glow:rgba(26,143,227,.1);
+  --grid-line:rgba(26,143,227,.07);
+}
+body{background:var(--bg-page);color:var(--text)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;padding:0 36px;height:68px;display:flex;align-items:center;gap:16px;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:all .3s}
+.nav.sc{box-shadow:0 4px 40px rgba(0,0,0,.2);border-bottom-color:var(--border-l)}
+.nav-logo{display:flex;align-items:center;flex-shrink:0}
+.logo-text{font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--sky-lt),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+.logo-sub{font-size:9px;font-weight:600;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;justify-content:flex-end;flex:1}
+.nav-links a{padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--text-muted);border-radius:8px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--sky-lt);background:var(--sky-dim)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.icon-btn:hover{background:var(--bg-3);color:var(--text);border-color:var(--border-l)}
+.icon-btn svg{width:16px;height:16px;stroke-width:2}
+.btn-signin{padding:8px 16px;font-size:13.5px;font-weight:500;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:9px;transition:all .2s}
+.btn-signin:hover{color:var(--text);background:var(--input-bg);border-color:var(--border-l)}
+.btn-cta-nav{padding:9px 20px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border-radius:9px;transition:all .2s;white-space:nowrap;border:none}
+.btn-cta-nav:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
+.hbg span{width:22px;height:2px;background:var(--text-muted);border-radius:2px;transition:all .3s;display:block}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU */
+.mob-menu{display:none;position:fixed;inset:0;background:var(--bg-page);z-index:190;padding:84px 24px 32px;flex-direction:column;gap:4px;overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:14px 16px;font-size:16px;font-weight:500;color:var(--text-muted);border-radius:10px;border:1px solid transparent;transition:all .2s}
+.mob-menu a:hover{color:var(--text);background:var(--card);border-color:var(--border)}
+.mob-sep{height:1px;background:var(--border);margin:12px 0}
+
+/* TICKER */
+.ticker{background:var(--ticker-bg);border-bottom:1px solid var(--border);padding:9px 0;overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--ticker-bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--ticker-bg),transparent)}
+.ticker-belt{display:flex;width:max-content;animation:belt 45s linear infinite}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.t-item{display:flex;align-items:center;gap:8px;padding:0 30px;font-size:12px;font-weight:500;color:var(--text-muted);border-right:1px solid var(--border-w);white-space:nowrap}
+.t-item strong{color:var(--sky-lt);font-weight:800}
+.t-dot{width:5px;height:5px;border-radius:50%;background:var(--sky-lt);flex-shrink:0}
+
+/* PAGE HERO */
+.page-hero{padding:96px 40px 80px;background:linear-gradient(135deg,var(--hero-from),var(--hero-mid),var(--hero-to));border-bottom:1px solid var(--border);position:relative;overflow:hidden;text-align:center}
+.page-hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 20%,transparent 75%)}
+.page-hero-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,var(--hero-glow) 0%,transparent 65%);pointer-events:none}
+.page-hero-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.page-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.page-label::before,.page-label::after{content:"";width:18px;height:2px;background:var(--sky);border-radius:2px}
+.page-hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;letter-spacing:-2.5px;line-height:1.05;margin-bottom:20px;color:var(--text)}
+[data-theme="dark"] .page-hero h1{color:#fff}
+.hl{background:linear-gradient(135deg,var(--sky-lt),var(--sky-vivid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-hero p{font-size:17px;color:var(--text-muted);line-height:1.8;max-width:580px;margin:0 auto 32px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.ani-1{animation:fadeUp .7s ease both}
+.ani-2{animation:fadeUp .7s .1s ease both}
+.ani-3{animation:fadeUp .7s .2s ease both}
+.ani-4{animation:fadeUp .7s .3s ease both}
+
+/* ANCHOR PILLS */
+.anchor-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.anchor-pill{padding:9px 22px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:100px;font-size:13px;font-weight:700;color:var(--sky-lt);cursor:pointer;transition:all .2s;text-decoration:none}
+.anchor-pill:hover{background:rgba(26,143,227,.25);transform:translateY(-2px)}
+
+/* SECTIONS */
+section{padding:88px 40px}
+.container{max-width:1160px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.section-label::before{content:"";width:18px;height:2px;background:var(--sky);border-radius:2px}
+.section-title{font-size:clamp(26px,4vw,44px);font-weight:900;margin-bottom:14px;color:var(--text);letter-spacing:-1.5px}
+[data-theme="dark"] .section-title{color:#fff}
+.section-sub{font-size:16px;color:var(--text-muted);max-width:580px;line-height:1.8}
+.tc{text-align:center}.tc .section-sub{margin:0 auto}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* PROCESS STEPS — LARGE CARD STYLE */
+.proc-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.proc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:36px 32px;position:relative;overflow:hidden;transition:all .3s}
+.proc-card::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--sky-lt));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.proc-card:hover{border-color:var(--border-l);transform:translateY(-4px);box-shadow:0 24px 56px rgba(0,0,0,.2)}
+.proc-card:hover::after{transform:scaleX(1)}
+.proc-card-num{font-size:64px;font-weight:900;color:var(--border-l);line-height:1;margin-bottom:20px;letter-spacing:-3px}
+.proc-card-icon{width:56px;height:56px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.proc-card-icon svg{width:24px;height:24px;stroke-width:2;color:var(--sky-lt)}
+.proc-card-title{font-size:20px;font-weight:800;color:var(--text);margin-bottom:12px;letter-spacing:-.5px}
+[data-theme="dark"] .proc-card-title{color:#fff}
+.proc-card-desc{font-size:14px;color:var(--text-muted);line-height:1.8}
+.proc-card-steps{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.proc-step-item{display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:var(--text-muted)}
+.proc-step-dot{width:6px;height:6px;border-radius:50%;background:var(--sky-lt);flex-shrink:0;margin-top:7px}
+
+/* PROCESS CONNECTOR */
+.proc-connector{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0;color:var(--text-dim);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.proc-connector::before,.proc-connector::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start;margin-top:52px}
+.faq-sidebar{position:sticky;top:88px}
+.faq-sidebar-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px}
+[data-theme="dark"] .faq-sidebar-title{color:#fff}
+.faq-sidebar-sub{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:24px}
+.faq-contact-card{background:var(--card);border:1px solid var(--border-l);border-radius:var(--radius);padding:24px;margin-top:24px}
+.faq-contact-title{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:14px}
+[data-theme="dark"] .faq-contact-title{color:#fff}
+.faq-contact-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted);margin-bottom:12px}
+.faq-contact-item:last-child{margin-bottom:0}
+.faq-contact-item svg{width:15px;height:15px;color:var(--sky-lt);flex-shrink:0}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-size:15.5px;font-weight:500;padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;gap:16px;transition:color .2s;font-family:inherit}
+[data-theme="dark"] .faq-q{color:#fff}
+.faq-q:hover{color:var(--sky-lt)}
+.faq-icon{width:26px;height:26px;background:var(--input-bg);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;color:var(--text-muted)}
+.faq-icon svg{width:13px;height:13px;stroke-width:2.5}
+.faq-icon.open{background:var(--sky-dim);border-color:var(--border-l);color:var(--sky-lt);transform:rotate(180deg)}
+.faq-ans{overflow:hidden;transition:max-height .4s ease,opacity .3s;max-height:0;opacity:0}
+.faq-ans.open{max-height:300px;opacity:1}
+.faq-ans p{padding:0 0 22px;font-size:14.5px;color:var(--text-muted);line-height:1.8}
+
+/* CTA */
+.cta-sec{text-align:center;padding:96px 40px;background:linear-gradient(160deg,var(--bg-4) 0%,var(--bg-page) 100%);border-top:1px solid var(--border);position:relative;overflow:hidden}
+.cta-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 0%,var(--hero-glow),transparent);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+.cta-contacts{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:40px;padding-top:32px;border-top:1px solid var(--border)}
+.cta-contact{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--text-muted)}
+.cta-contact svg{width:16px;height:16px;color:var(--sky-lt);flex-shrink:0}
+.btn-hero{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;font-size:15px;font-weight:700;border-radius:12px;border:none;cursor:pointer;transition:all .25s;font-family:inherit}
+.btn-hero svg{width:16px;height:16px;stroke-width:2.5;flex-shrink:0}
+.bh-primary{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff}
+.bh-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-sky)}
+.bh-ghost{background:var(--sky-dim);color:var(--sky-lt);border:1px solid var(--border-l)}
+.bh-ghost:hover{background:rgba(26,143,227,.2);transform:translateY(-2px)}
+.bh-outline{background:transparent;color:var(--text-muted);border:1px solid var(--border-l)}
+.bh-outline:hover{background:var(--input-bg);transform:translateY(-2px)}
+[data-theme="dark"] .bh-outline{color:#fff}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fovr .25s ease}
+@keyframes fovr{from{opacity:0}to{opacity:1}}
+.modal-box{background:var(--card);border:1px solid var(--border-l);border-radius:var(--radius-lg);padding:38px;max-width:500px;width:100%;box-shadow:0 48px 120px rgba(0,0,0,.5);animation:mup .3s ease;position:relative;max-height:92vh;overflow-y:auto}
+@keyframes mup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.modal-close:hover{background:var(--bg-4);color:var(--text)}
+.modal-close svg{width:14px;height:14px;stroke-width:2.5}
+.modal-tag{font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.modal-title{font-size:24px;font-weight:800;color:var(--text);margin-bottom:7px}
+[data-theme="dark"] .modal-title{color:#fff}
+.modal-sub{font-size:13.5px;color:var(--text-muted);margin-bottom:24px;line-height:1.65}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+.f-inp{width:100%;padding:11px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:inherit}
+.f-inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-dim)}
+.f-inp::placeholder{color:var(--text-dim)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.f-submit{width:100%;padding:13px;margin-top:8px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;font-family:inherit}
+.f-submit:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.success-box{text-align:center;padding:28px 0}
+.success-box svg{width:54px;height:54px;color:var(--sky-lt);margin:0 auto 18px}
+.success-box h3{font-size:22px;font-weight:800;color:var(--text);margin-bottom:9px}
+[data-theme="dark"] .success-box h3{color:#fff}
+.success-box p{color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:22px}
+
+/* FOOTER */
+.footer{padding:68px 40px 32px;background:var(--bg-page);border-top:1px solid var(--border)}
+[data-theme="light"] .footer{background:#0b1933;color:#e8f2fc}
+[data-theme="light"] .footer .f-col-title{color:rgba(255,255,255,.4)}
+[data-theme="light"] .footer .f-link{color:rgba(122,168,203,.85)}
+[data-theme="light"] .footer .f-link:hover{color:#38b6ff}
+[data-theme="light"] .footer .footer-bot{color:rgba(122,168,203,.5);border-color:rgba(255,255,255,.07)}
+[data-theme="light"] .footer .brand-desc{color:rgba(122,168,203,.7)}
+.footer-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.brand-desc{font-size:13.5px;color:var(--text-muted);margin-top:14px;max-width:280px;line-height:1.8}
+[data-theme="dark"] .brand-desc{color:#7aa8cb}
+.soc-row{display:flex;gap:8px;margin-top:18px}
+.soc-btn{width:36px;height:36px;background:var(--input-bg);border:1px solid var(--border-w);border-radius:9px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text-muted);cursor:pointer;text-decoration:none}
+[data-theme="light"] .soc-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1);color:rgba(122,168,203,.7)}
+.soc-btn:hover{background:var(--sky);border-color:var(--sky);color:#fff;transform:translateY(-2px)}
+.soc-btn svg{width:15px;height:15px;stroke-width:2}
+.f-col-title{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.13em;text-transform:uppercase;margin-bottom:16px}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-link{font-size:13.5px;color:var(--text-muted);transition:color .2s}
+.f-link:hover{color:var(--sky-lt)}
+.footer-bot{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:26px;border-top:1px solid var(--border-w);font-size:12.5px;color:var(--text-dim);flex-wrap:wrap;gap:12px}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:26px;left:26px;width:42px;height:42px;background:var(--card);border:1px solid var(--border-l);border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--text-muted);opacity:0;pointer-events:none;box-shadow:var(--shadow)}
+.scroll-top svg{width:16px;height:16px;stroke-width:2.5}
+.scroll-top.vis{opacity:1;pointer-events:all}
+.scroll-top:hover{background:var(--sky);color:#fff;border-color:var(--sky);transform:translateY(-2px)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links,.btn-signin,.btn-cta-nav{display:none}
+  .hbg{display:flex}
+  section{padding:60px 24px}
+  .proc-cards{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr;gap:32px}
+  .faq-sidebar{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-bot{flex-direction:column;text-align:center}
+  .f-row{grid-template-columns:1fr}
+  .page-hero{padding:80px 24px 60px}
+}
+  </style>
+</head>
+<body>
+<div id="app">
+
+<!-- NAV -->
+<nav class="nav" :class="{sc:scrolled}">
+  <a href="index.html" class="nav-logo">
+    <div>
+      <div class="logo-text">SAMIS</div>
+      <div class="logo-sub">School Management</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="more.html" class="active">More</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="icon-btn" @click="toggleTheme">
+      <svg v-if="theme==='dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="btn-signin" @click="openModal">Login</button>
+    <button class="btn-cta-nav" @click="openModal">Get Started Free</button>
+    <button class="hbg" :class="{open:mobOpen}" @click="mobOpen=!mobOpen"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" :class="{open:mobOpen}" @click.self="mobOpen=false">
+  <a href="index.html" @click="mobOpen=false">Home</a>
+  <a href="about.html" @click="mobOpen=false">About Us</a>
+  <a href="services.html" @click="mobOpen=false">Services</a>
+  <a href="products.html" @click="mobOpen=false">Products</a>
+  <a href="contact.html" @click="mobOpen=false">Contact Us</a>
+  <a href="more.html" @click="mobOpen=false">More</a>
+  <div class="mob-sep"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button style="padding:14px;background:none;border:1.5px solid var(--border-l);color:var(--text);border-radius:11px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit" @click="openModal;mobOpen=false">Login</button>
+    <button style="padding:14px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;color:#fff;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit" @click="openModal;mobOpen=false">Get Started Free</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-belt">
+    <template v-for="n in 2">
+      <div class="t-item" v-for="item in ticker" :key="n+item.text"><div class="t-dot"></div>{{ item.text }} <strong>{{ item.val }}</strong></div>
+    </template>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="page-label ani-1">More</div>
+    <h1 class="ani-2">Everything you need to <span class="hl">know</span></h1>
+    <p class="ani-3">Our step-by-step process and answers to the most common questions about SAMIS — all in one place.</p>
+    <div class="anchor-pills ani-4">
+      <a class="anchor-pill" href="#process">Our Process</a>
+      <a class="anchor-pill" href="#faq">FAQ</a>
+    </div>
+  </div>
+</div>
+
+<!-- OUR PROCESS -->
+<section id="process" style="background:var(--bg-2)">
+  <div class="container">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">Our Process</div>
+      <h2 class="section-title">From demo to fully live in 48 hours</h2>
+      <p class="section-sub">We follow a clear, proven four-step process. Our team handles everything — you just show up and learn.</p>
+    </div>
+
+    <div class="proc-cards">
+      <!-- Step 1 -->
+      <div class="proc-card fade-in d1">
+        <div class="proc-card-num">01</div>
+        <div class="proc-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="proc-card-title">Research &amp; Content Planning</div>
+        <div class="proc-card-desc">Before anything is installed, our team visits or connects with your school to understand your setup fully. We leave nothing to chance.</div>
+        <div class="proc-card-steps">
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Introduce ourselves to school management and administration</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Assess the current hardware and software in use</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Back up all existing school data securely</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Advise on the best SAMIS configuration for your school</div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="proc-card fade-in d2">
+        <div class="proc-card-num">02</div>
+        <div class="proc-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="proc-card-title">Installation &amp; Data Transfer</div>
+        <div class="proc-card-desc">We install SAMIS and migrate all your current records into the system — students, fees, staff, inventory — fully verified before handover.</div>
+        <div class="proc-card-steps">
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Install SAMIS on your school's computers and server</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Transfer all existing data from legacy systems</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Verify every record for accuracy and completeness</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Configure classes, streams, fee structures, and subjects</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proc-connector fade-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px;height:18px;stroke-width:2;color:var(--sky-lt)"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19,12 12,19 5,12"/></svg>
+      Continuing the process
+    </div>
+
+    <div class="proc-cards" style="margin-top:0">
+      <!-- Step 3 -->
+      <div class="proc-card fade-in d1">
+        <div class="proc-card-num">03</div>
+        <div class="proc-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="proc-card-title">Staff Training</div>
+        <div class="proc-card-desc">We train every user in your school — principals, HODs, class teachers, and bursars — in person or online, until each person can operate SAMIS confidently on their own.</div>
+        <div class="proc-card-steps">
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Principal &amp; deputy walkthrough of the admin dashboard</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>HODs and teachers trained on marks entry via mobile and desktop</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Bursar trained on receipting, fee structures, and financial reports</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Store keeper trained on inventory management and stock alerts</div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="proc-card fade-in d2">
+        <div class="proc-card-num">04</div>
+        <div class="proc-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+        </div>
+        <div class="proc-card-title">Go Live &amp; Ongoing Support</div>
+        <div class="proc-card-desc">Your school goes fully live on SAMIS. Our support team stays in close contact — for updates, challenges, payment plans, and anything else you need, anytime.</div>
+        <div class="proc-card-steps">
+          <div class="proc-step-item"><div class="proc-step-dot"></div>School goes live — marks, fees, inventory all running on SAMIS</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Regular system updates pushed automatically</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>24/7 WhatsApp and phone support always available</div>
+          <div class="proc-step-item"><div class="proc-step-dot"></div>Flexible payment plans agreed and managed with your school</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline connector bar -->
+    <div class="fade-in d2" style="margin-top:48px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <div style="font-size:15px;font-weight:700;color:var(--text)">
+        <span style="color:var(--sky-lt)">Most schools go live within 48 hours</span> of booking their demo.
+      </div>
+      <button class="btn-hero bh-primary" @click="openModal" style="font-size:14px;padding:11px 22px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Free Demo
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg-3)">
+  <div class="container">
+    <div class="faq-grid">
+
+      <!-- Sidebar -->
+      <div class="faq-sidebar fade-in">
+        <div class="section-label">FAQ</div>
+        <div class="faq-sidebar-title">Questions we get all the time</div>
+        <div class="faq-sidebar-sub">Can't find your answer below? Our team replies on WhatsApp in minutes — day or night.</div>
+        <button class="btn-hero bh-primary" @click="openModal" style="font-size:13.5px;padding:11px 20px;width:100%;justify-content:center;margin-bottom:12px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Free Demo
+        </button>
+        <a href="https://wa.me/254711082779" target="_blank" rel="noopener" class="btn-hero bh-ghost" style="font-size:13.5px;padding:11px 20px;width:100%;justify-content:center;display:flex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <div class="faq-contact-card">
+          <div class="faq-contact-title">Other ways to reach us</div>
+          <div class="faq-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>+254 711 082 779</div>
+          <div class="faq-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>info@samis.co.ke</div>
+          <div class="faq-contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>samis.co.ke</div>
+        </div>
+      </div>
+
+      <!-- Accordion -->
+      <div class="faq-list fade-in d1">
+        <div class="faq-item" v-for="(q,i) in faqs" :key="i">
+          <button class="faq-q" @click="faqOpen=faqOpen===i?null:i">
+            {{ q.q }}
+            <div class="faq-icon" :class="{open:faqOpen===i}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6,9 12,15 18,9"/></svg>
+            </div>
+          </button>
+          <div class="faq-ans" :class="{open:faqOpen===i}"><p>{{ q.a }}</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-inner fade-in">
+    <div class="section-label" style="justify-content:center">Get Started Today</div>
+    <h2 class="section-title" style="font-size:clamp(32px,5vw,60px)">Ready to transform your school?</h2>
+    <p class="section-sub" style="margin:0 auto 36px;color:var(--text-muted)">Join 500+ schools already running smarter with SAMIS. Book a free demo — we'll show you exactly how it works for your school.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-hero bh-primary" @click="openModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Free Demo
+      </button>
+      <a class="btn-hero bh-ghost" href="https://wa.me/254711082779" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp Us
+      </a>
+      <a class="btn-hero bh-outline" href="contact.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>
+        Call Us
+      </a>
+    </div>
+    <div class="cta-contacts">
+      <div class="cta-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>+254 711 082 779</div>
+      <div class="cta-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>samis.co.ke</div>
+      <div class="cta-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>info@samis.co.ke</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="logo-text" style="font-size:26px">SAMIS</div>
+      <p class="brand-desc">Kenya's most trusted school management software since 2013. Supporting 8-4-4 and CBC across all 47 counties on mobile, web, and desktop.</p>
+      <div class="soc-row">
+        <a class="soc-btn" href="https://youtube.com/@samis" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg></a>
+        <a class="soc-btn" href="https://facebook.com/samiske" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a class="soc-btn" href="https://twitter.com/samiske" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a class="soc-btn" href="https://wa.me/254711082779" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a class="soc-btn" href="https://instagram.com/samiske" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Products</div>
+      <ul class="f-links">
+        <li><a href="products.html" class="f-link">SAMIS Academics</a></li>
+        <li><a href="products.html" class="f-link">SAMIS Finance</a></li>
+        <li><a href="products.html" class="f-link">SAMIS Inventory</a></li>
+        <li><a href="#" class="f-link">Android Mobile App</a></li>
+        <li><a href="#" class="f-link">Web Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Company</div>
+      <ul class="f-links">
+        <li><a href="about.html" class="f-link">About Us</a></li>
+        <li><a href="#" class="f-link">Blog</a></li>
+        <li><a href="#" class="f-link">Documentation</a></li>
+        <li><a href="#" class="f-link">Developer API</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Support</div>
+      <ul class="f-links">
+        <li><a href="contact.html" class="f-link">Contact Us</a></li>
+        <li><a href="#" class="f-link">User Forums</a></li>
+        <li><a href="#" class="f-link">Changelog</a></li>
+        <li><a href="more.html#faq" class="f-link">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Follow Us</div>
+      <ul class="f-links">
+        <li><a href="https://youtube.com/@samis" target="_blank" rel="noopener" class="f-link">YouTube</a></li>
+        <li><a href="https://facebook.com/samiske" target="_blank" rel="noopener" class="f-link">Facebook</a></li>
+        <li><a href="https://twitter.com/samiske" target="_blank" rel="noopener" class="f-link">Twitter / X</a></li>
+        <li><a href="https://wa.me/254711082779" target="_blank" rel="noopener" class="f-link">WhatsApp</a></li>
+        <li><a href="https://instagram.com/samiske" target="_blank" rel="noopener" class="f-link">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 SAMIS Software Ltd. All rights reserved.</span>
+    <span>Built for Kenyan schools — trusted across all 47 counties.</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" v-if="modalOpen" @click.self="modalOpen=false">
+  <div class="modal-box">
+    <button class="modal-close" @click="modalOpen=false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div v-if="!formDone">
+      <div class="modal-tag">Free Demo Request</div>
+      <h3 class="modal-title">See SAMIS in action for your school</h3>
+      <p class="modal-sub">Fill in the details below and our team will WhatsApp you within the hour.</p>
+      <div class="f-row">
+        <div class="fg"><label class="fl">School Name</label><input class="f-inp" v-model="form.school" placeholder="e.g. Alliance High School" maxlength="120"/></div>
+        <div class="fg"><label class="fl">County</label><input class="f-inp" v-model="form.county" placeholder="e.g. Kiambu" maxlength="60"/></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">Your Name</label><input class="f-inp" v-model="form.name" placeholder="Principal / Bursar / IT Admin" maxlength="80"/></div>
+        <div class="fg"><label class="fl">Phone (WhatsApp)</label><input class="f-inp" v-model="form.phone" placeholder="07XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Module of Interest</label>
+        <select class="f-inp" v-model="form.module">
+          <option value="">Select module...</option>
+          <option>Academics (8-4-4)</option>
+          <option>Academics (CBC)</option>
+          <option>Finance</option>
+          <option>Inventory</option>
+          <option>Full Suite (All 3 Modules)</option>
+        </select>
+      </div>
+      <button class="f-submit" @click="submitForm">Send Demo Request via WhatsApp →</button>
+    </div>
+    <div class="success-box" v-else>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      <h3>Request Sent!</h3>
+      <p>Your demo request has been sent to our team on WhatsApp. We'll contact you within the hour.</p>
+      <button class="btn-hero bh-primary" @click="modalOpen=false">Done</button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" :class="{vis:scrolled}" @click="goTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5,12 12,5 19,12"/></svg>
+</button>
+
+</div><!-- /#app -->
+
+<script>
+const { createApp, ref, reactive, onMounted } = Vue;
+createApp({
+  setup() {
+    const scrolled = ref(false);
+    const mobOpen = ref(false);
+    const modalOpen = ref(false);
+    const formDone = ref(false);
+    const faqOpen = ref(null);
+    const theme = ref('dark');
+    const form = reactive({ school:'', county:'', name:'', phone:'', module:'' });
+
+    function toggleTheme() {
+      theme.value = theme.value === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme.value);
+      localStorage.setItem('samis-theme', theme.value);
+    }
+    function onScroll() { scrolled.value = window.scrollY > 60; }
+    function goTop() { window.scrollTo({ top:0, behavior:'smooth' }); }
+    function openModal() { modalOpen.value = true; formDone.value = false; mobOpen.value = false; }
+
+    function submitForm() {
+      if (!form.school || !form.name || !form.phone) {
+        alert('Please fill in School Name, Your Name, and Phone number.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `Hello SAMIS Team! 👋\n\nI'd like to book a FREE demo.\n\n` +
+        `🏫 School: ${form.school}\n📍 County: ${form.county || 'Not specified'}\n` +
+        `👤 Name: ${form.name}\n📱 Phone: ${form.phone}\n📦 Module: ${form.module || 'Not specified'}\n\nThank you!`
+      );
+      window.open(`https://wa.me/254711082779?text=${msg}`, '_blank');
+      formDone.value = true;
+    }
+
+    function initObserver() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+    }
+
+    const ticker = [
+      { text:'Schools on SAMIS', val:'500+' },
+      { text:'Students Managed', val:'840,000+' },
+      { text:'Fees Receipted', val:'KSh 12B+' },
+      { text:'Reports Generated', val:'2.4M+' },
+      { text:'SMS to Parents', val:'18M+' },
+      { text:'Counties Covered', val:'All 47' },
+      { text:'Rating', val:'4.9 / 5' },
+      { text:'Curricula Supported', val:'8-4-4 & CBC' },
+    ];
+
+    const faqs = [
+      { q:'Does SAMIS work for both 8-4-4 and CBC schools?', a:'Yes — SAMIS is the only school management system in Kenya built to run both curricula simultaneously. You can have Form 1-3 on CBC and Form 4+ on 8-4-4 in the same dashboard. Both have full support: KNEC grade books for 8-4-4, and strands, competencies, rubrics, and portfolios for CBC.' },
+      { q:'Does it work offline? Our internet connection is unreliable.', a:'Absolutely. The SAMIS desktop application and mobile app both work fully offline. Teachers can enter marks, bursars can receipt fees, and inventory can be updated without internet. Everything syncs automatically the next time a connection is available. This was a design priority from day one.' },
+      { q:'How long does it take to get started?', a:'Most schools are fully live within 48 hours of signing up. Our team handles all the configuration — your classes, streams, subjects, fee structures, and staff accounts. We then train your team in person or online. You book a demo today, and you could be running by Thursday.' },
+      { q:'What platforms is SAMIS available on?', a:'SAMIS is available as an Android mobile app (for marks entry and on-the-go access), a web portal (accessible from any browser on any device), and a Windows desktop application (ideal for bursars and administrators). All three sync with the same data in real time.' },
+      { q:'How does the WhatsApp / SMS to parents work?', a:'SAMIS sends automatic SMS messages to parents for exam results, fee receipts, and fee balance reminders. Results can be broadcast to all parents in the school with a single click immediately after marks are entered. Fee receipts go out the moment a payment is recorded. Parents always know what\'s happening.' },
+      { q:'How does pricing work?', a:'SAMIS is priced according to the package, the size of the school, and how much data is projected to be processed within a given period — e.g. a financial year or term. We agree with each school on a friendly payment plan that fits their budget. Contact us for a custom quote.' },
+      { q:'Can I get a trial version?', a:'Yes. We offer a trial version for use in your school for up to one year. The school is only required to pay a small installation fee to cover installation and training. This lets you experience the full SAMIS system on your real school data before committing.' },
+      { q:'How secure is my data?', a:'Very secure. SAMIS stores all data on a single computer in your school — not in the cloud by default. SAMIS also creates regular encrypted local backups and uploads them to our secure servers in a highly protected manner, so no one can access the data except your school.' },
+      { q:'Is there a free trial or demo?', a:'Yes — we offer a completely free, no-obligation demo session where we show you SAMIS live using a school similar to yours. After the demo, you can also request a 30-day trial on your own data. Book via the button on this page and our team will reach out within the hour.' },
+    ];
+
+    onMounted(() => {
+      const saved = localStorage.getItem('samis-theme') || 'dark';
+      theme.value = saved;
+      document.documentElement.setAttribute('data-theme', saved);
+      window.addEventListener('scroll', onScroll);
+      setTimeout(initObserver, 100);
+    });
+
+    return { scrolled, mobOpen, modalOpen, formDone, faqOpen, theme, form, ticker, faqs, toggleTheme, goTop, openModal, submitForm };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>

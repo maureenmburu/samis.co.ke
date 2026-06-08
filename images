@@ -1,0 +1,112 @@
+<!-- LOGIN MODAL -->
+<div class="modal-bg" v-if="loginOpen" @click.self="loginOpen=false">
+  <div class="modal-box">
+    <button class="modal-close" @click="loginOpen=false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+
+    <div v-if="!loggedIn">
+      <div class="modal-logo">
+        <div class="logo-text" style="font-size:24px">SAMIS</div>
+      </div>
+      <div class="modal-tag">School Portal</div>
+      <h3 class="modal-title"></h3>Login to your account</h3>
+      <p class="modal-sub">Enter your SAMIS username and password provided by your system administrator.</p>
+
+      <!-- Error -->
+      <div class="login-error" v-if="loginError">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{ loginError }}
+      </div>
+
+      <div class="fg">
+        <label class="fl">Username</label>
+        <input class="f-inp" v-model="loginForm.username" placeholder="Enter your username" maxlength="80" autocomplete="username" @keyup.enter="submitLogin"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <div class="f-inp-wrap">
+          <input class="f-inp" :type="showPw?'text':'password'" v-model="loginForm.password" placeholder="Enter your password" maxlength="100" autocomplete="current-password" @keyup.enter="submitLogin"/>
+          <button class="toggle-pw" @click="showPw=!showPw" type="button">
+            <svg v-if="!showPw" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="f-submit" @click="submitLogin" :disabled="loginLoading">
+        <div class="spin" v-if="loginLoading"></div>
+        <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10,17 15,12 10,7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        {{ loginLoading ? 'Signing in...' : 'Login' }}
+      </button>
+
+      <div class="login-divider">or</div>
+      <a class="btn-wa-login" href="https://wa.me/254711082779?text=Hello%20SAMIS%2C%20I%20need%20help%20accessing%20my%20account." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Contact Support on WhatsApp
+      </a>
+
+      <div class="login-help">Don't have an account? <a href="index.html#pricing" @click="loginOpen=false">Book a free demo →</a></div>
+    </div>
+
+    <!-- Logged In State -->
+    <div v-else style="text-align:center;padding:20px 0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:52px;height:52px;color:var(--green);margin:0 auto 16px;stroke-width:1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      <h3 style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px">Welcome back!</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:22px">You are signed in as <strong style="color:var(--sky-lt)">{{ loginForm.username }}</strong>. Redirecting to your dashboard...</p>
+      <div class="spin" style="margin:0 auto;border-color:rgba(26,143,227,.3);border-top-color:var(--sky-lt)"></div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- MODAL -->
+<div class="modal-bg" v-if="modalOpen" @click.self="modalOpen=false">
+  <div class="modal-box">
+    <button class="modal-close" @click="modalOpen=false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div v-if="!formDone">
+      <div class="modal-tag">Free Demo Request</div>
+      <h3 class="modal-title">See SAMIS in action for your school</h3>
+      <p class="modal-sub">Fill in the details below and our team will WhatsApp you within the hour to schedule your free demo.</p>
+      <div class="f-row">
+        <div class="fg"><label class="fl">School Name</label><input class="f-inp" v-model="form.school" placeholder="e.g. Alliance High School" maxlength="120"/></div>
+        <div class="fg"><label class="fl">County</label><input class="f-inp" v-model="form.county" placeholder="e.g. Kiambu" maxlength="60"/></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">Your Name</label><input class="f-inp" v-model="form.name" placeholder="Principal / Bursar / IT Admin" maxlength="80"/></div>
+        <div class="fg"><label class="fl">Phone (WhatsApp)</label><input class="f-inp" v-model="form.phone" placeholder="07XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Module of Interest</label>
+        <select class="f-inp" v-model="form.module">
+          <option value="">Select module...</option>
+          <option>Academics (8-4-4)</option>
+          <option>Academics (CBC)</option>
+          <option>Academics (Both 8-4-4 and CBC)</option>
+          <option>Finance</option>
+          <option>Inventory</option>
+          <option>Full Suite (All 3 Modules)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Preferred Platform</label>
+        <select class="f-inp" v-model="form.platform">
+          <option value="">Select platform...</option>
+          <option>Mobile App (Android)</option>
+          <option>Web Portal</option>
+          <option>Desktop Application</option>
+          <option>All Platforms</option>
+        </select>
+      </div>
+      <button class="f-submit" @click="submitForm">Send Demo Request via WhatsApp →</button>
+    </div>
+    <div class="success-box" v-else>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      <h3>Request Sent!</h3>
+      <p>Your demo request has been sent to our team on WhatsApp. We'll contact you within the hour to schedule your free demo session.</p>
+      <button class="btn-hero bh-primary" @click="modalOpen=false">Done</button>
+    </div>
+  </div>
+</div>
+</div>

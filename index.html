@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAMIS — School Management Software Kenya</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+  <style>
+  /* ─── RESET ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;line-height:1.6;transition:background .35s,color .35s}
+h1,h2,h3,h4{line-height:1.08;font-weight:800;letter-spacing:-.5px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:inherit}
+
+/* ─── DESIGN TOKENS ─── */
+:root{
+  --sky:#1a8fe3;--sky-lt:#38b6ff;--sky-vivid:#0ea5e9;
+  --sky-glow:rgba(26,143,227,.35);--sky-dim:rgba(26,143,227,.14);
+  --green:#18b87a;--green-dim:rgba(24,184,122,.13);
+  --red:#ef4444;--gold:#d4a017;--gold-dim:rgba(212,160,23,.13);
+  --radius:14px;--radius-lg:20px;
+  --shadow-sky:0 12px 40px rgba(26,143,227,.3);
+}
+
+/* ─── DARK THEME ─── */
+[data-theme="dark"]{
+  --bg-page:#060d1a;
+  --bg-2:#0b1933;
+  --bg-3:#0f2244;
+  --bg-4:#162e5c;
+  --card:#0f2244;
+  --card2:#0b1933;
+  --text:#e8f2fc;
+  --text-muted:#7aa8cb;
+  --text-dim:#3a5c7a;
+  --border:rgba(26,143,227,.15);
+  --border-l:rgba(26,143,227,.3);
+  --border-w:rgba(255,255,255,.07);
+  --nav-bg:rgba(6,13,26,.88);
+  --ticker-bg:#0b1933;
+  --input-bg:#162e5c;
+  --shadow:0 8px 32px rgba(0,0,0,.5);
+  --hero-from:#060d1a;
+  --hero-mid:#0b1933;
+  --hero-to:#0f2244;
+  --hero-glow:rgba(26,143,227,.18);
+  --grid-line:rgba(26,143,227,.05);
+  --topbar-from:#0f2244;
+  --topbar-to:#1a8fe3;
+}
+
+/* ─── LIGHT THEME ─── */
+[data-theme="light"]{
+  --bg-page:#f0f6ff;
+  --bg-2:#dbeeff;
+  --bg-3:#ffffff;
+  --bg-4:#c8e2f7;
+  --card:#ffffff;
+  --card2:#f0f6ff;
+  --text:#060d1a;
+  --text-muted:#1a4a6e;
+  --text-dim:#4a7fa0;
+  --border:rgba(26,143,227,.2);
+  --border-l:rgba(26,143,227,.4);
+  --border-w:rgba(26,143,227,.1);
+  --nav-bg:rgba(240,246,255,.92);
+  --ticker-bg:#dbeeff;
+  --input-bg:#e8f4fd;
+  --shadow:0 8px 32px rgba(26,143,227,.1);
+  --hero-from:#f0f6ff;
+  --hero-mid:#dbeeff;
+  --hero-to:#c8e2f7;
+  --hero-glow:rgba(26,143,227,.1);
+  --grid-line:rgba(26,143,227,.07);
+  --topbar-from:#1a4a6e;
+  --topbar-to:#1a8fe3;
+}
+
+/* ─── GLOBAL ─── */
+body{background:var(--bg-page);color:var(--text)}
+
+/* ─── TICKER ─── */
+.ticker{background:var(--ticker-bg);border-bottom:1px solid var(--border);padding:9px 0;overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--ticker-bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--ticker-bg),transparent)}
+.ticker-belt{display:flex;width:max-content;animation:belt 45s linear infinite}
+.ticker-belt:hover{animation-play-state:paused}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.t-item{display:flex;align-items:center;gap:8px;padding:0 30px;font-size:12px;font-weight:500;color:var(--text-muted);border-right:1px solid var(--border-w);white-space:nowrap}
+.t-item strong{color:var(--sky-lt);font-weight:800}
+.t-dot{width:5px;height:5px;border-radius:50%;background:var(--sky-lt);flex-shrink:0}
+
+/* ─── TOPBAR ─── */
+.topbar{background:linear-gradient(90deg,var(--topbar-from),var(--topbar-to));padding:10px 40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#fff;position:relative;z-index:100}
+.topbar a{color:#bde6ff;font-weight:700;margin-left:6px;text-decoration:underline}
+.topbar-x{background:none;color:rgba(255,255,255,.6);font-size:18px;line-height:1;padding:0 4px;transition:color .2s}
+.topbar-x:hover{color:#fff}
+
+/* ─── NAV ─── */
+.nav{position:sticky;top:0;z-index:200;padding:0 36px;height:68px;display:flex;align-items:center;gap:16px;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:all .3s}
+.nav.sc{box-shadow:0 4px 40px rgba(0,0,0,.2);border-bottom-color:var(--border-l)}
+.nav-logo{display:flex;align-items:center;flex-shrink:0}
+.logo-text{font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--sky-lt),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+.logo-sub{font-size:9px;font-weight:600;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:-2px}
+.nav-srch{flex:0 0 220px;position:relative}
+.nav-srch input{width:100%;padding:8px 12px 8px 36px;background:var(--input-bg);border:1px solid var(--border);border-radius:100px;font-size:13px;color:var(--text);outline:none;transition:all .25s}
+.nav-srch input:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-dim)}
+.nav-srch input::placeholder{color:var(--text-dim)}
+.s-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-dim);pointer-events:none}
+.s-ico svg{width:14px;height:14px;stroke-width:2}
+.srch-drop{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card);border:1px solid var(--border-l);border-radius:12px;padding:6px;box-shadow:var(--shadow);z-index:300}
+.sr-item{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:9px;transition:all .2s}
+.sr-item:hover{background:var(--bg-3);color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;justify-content:flex-end;flex:1}
+.nav-links a{padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--text-muted);border-radius:8px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--sky-lt);background:var(--sky-dim)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang-tog{display:flex;background:var(--input-bg);border:1px solid var(--border);border-radius:100px;padding:3px;gap:2px}
+.lang-btn{padding:4px 10px;font-size:11.5px;font-weight:700;border-radius:100px;cursor:pointer;color:var(--text-muted);background:none;transition:all .2s}
+.lang-btn.on{background:var(--sky);color:#fff}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.icon-btn:hover{background:var(--bg-3);color:var(--text);border-color:var(--border-l)}
+.icon-btn svg{width:16px;height:16px;stroke-width:2}
+.btn-signin{padding:8px 16px;font-size:13.5px;font-weight:500;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:9px;transition:all .2s}
+.btn-signin:hover{color:var(--text);background:var(--input-bg);border-color:var(--border-l)}
+.btn-cta-nav{padding:9px 20px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border-radius:9px;transition:all .2s;white-space:nowrap;border:none}
+.btn-cta-nav:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
+.hbg span{width:22px;height:2px;background:var(--text-muted);border-radius:2px;transition:all .3s;display:block}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ─── MOBILE MENU ─── */
+.mob-menu{display:none;position:fixed;inset:0;background:var(--bg-page);z-index:190;padding:84px 24px 32px;flex-direction:column;gap:4px;overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:14px 16px;font-size:16px;font-weight:500;color:var(--text-muted);border-radius:10px;border:1px solid transparent;transition:all .2s}
+.mob-menu a:hover{color:var(--text);background:var(--card);border-color:var(--border)}
+.mob-sep{height:1px;background:var(--border);margin:12px 0}
+
+/* ─── HERO ─── */
+.hero{height:100vh;max-height:100vh;display:flex;flex-direction:row;align-items:center;justify-content:center;padding:0 60px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-from) 0%,var(--hero-mid) 50%,var(--hero-to) 100%)}
+.hero-glow{position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,var(--hero-glow) 0%,transparent 65%);pointer-events:none;z-index:0}
+.hero-grid{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 20%,transparent 75%)}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;width:100%;max-width:1300px;gap:48px}
+.hero-left{flex:0 0 48%;display:flex;flex-direction:column;align-items:flex-start}
+.hero-right{flex:0 0 48%;display:flex;flex-direction:column;gap:16px;align-items:stretch;justify-content:flex-start;align-self:flex-start;margin-top:38px}
+.hero-img-card{border-radius:14px;overflow:hidden;border:1px solid var(--border-l);box-shadow:0 12px 40px rgba(0,0,0,.35);width:100%}
+.hero-img-card img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img-card.tall{height:300px;width:100%}
+.hero-img-card.wide-row{display:flex;gap:14px}
+.hero-img-card.wide-row .hero-img-card{flex:1;height:150px;margin:0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px 7px 10px;background:rgba(26,143,227,.1);border:1px solid rgba(26,143,227,.3);border-radius:100px;font-size:12.5px;font-weight:600;color:var(--sky-lt);margin-bottom:28px;animation:fadeUp .7s ease both}
+.b-pulse{width:20px;height:20px;background:rgba(26,143,227,.2);border:1px solid rgba(56,182,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.b-pulse::after{content:"";width:7px;height:7px;background:var(--sky-lt);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+.hero h1{font-size:clamp(32px,3.5vw,58px);font-weight:900;letter-spacing:-2px;line-height:1.05;max-width:560px;margin-bottom:20px;color:var(--text);animation:fadeUp .7s .08s ease both}
+[data-theme="dark"] .hero h1{color:#fff}
+.hl{background:linear-gradient(135deg,var(--sky-lt),var(--sky-vivid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:15px;font-weight:400;color:var(--text-muted);max-width:480px;margin-bottom:12px;line-height:1.8;animation:fadeUp .7s .15s ease both}
+.hero-sub2{font-size:13px;color:var(--text-dim);max-width:440px;margin-bottom:28px;line-height:1.7;animation:fadeUp .7s .22s ease both}
+.h-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;margin-bottom:28px;animation:fadeUp .7s .28s ease both}
+.h-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:100px;font-size:12px;font-weight:600;color:var(--sky-lt)}
+.h-pill svg{width:12px;height:12px;stroke-width:2;flex-shrink:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start;margin-bottom:32px;animation:fadeUp .7s .34s ease both}
+.btn-hero{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;font-size:15px;font-weight:700;border-radius:12px;border:none;cursor:pointer;transition:all .25s;font-family:inherit}
+.btn-hero svg{width:16px;height:16px;stroke-width:2.5;flex-shrink:0}
+.bh-primary{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff}
+.bh-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-sky)}
+.bh-ghost{background:var(--sky-dim);color:var(--sky-lt);border:1px solid var(--border-l)}
+.bh-ghost:hover{background:rgba(26,143,227,.2);transform:translateY(-2px)}
+.bh-outline{background:transparent;color:var(--text-muted);border:1px solid var(--border-l)}
+.bh-outline:hover{background:var(--input-bg);transform:translateY(-2px)}
+[data-theme="dark"] .bh-outline{color:#fff}
+.hero-trust{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-start;animation:fadeUp .7s .4s ease both}
+.trust-lbl{font-size:11.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.trust-avs{display:flex}
+.t-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--sky-lt));border:2px solid var(--bg-page);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;margin-left:-8px}
+.t-av:first-child{margin-left:0}
+.trust-rating{display:flex;align-items:center;gap:6px}
+.stars{color:#fbbf24;font-size:14px;letter-spacing:1px}
+.trust-txt{font-size:13px;color:var(--text-muted);font-weight:500}
+
+/* ─── DASHBOARD MOCKUP ─── */
+.hero-device{position:relative;width:100%;max-width:900px;margin:56px auto 0;animation:fadeUp .7s .46s ease both;z-index:1}
+.device-frame{background:var(--card);border:1.5px solid var(--border-l);border-radius:18px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.4),0 0 0 1px var(--border),0 0 80px rgba(26,143,227,.1)}
+[data-theme="light"] .device-frame{box-shadow:0 20px 60px rgba(26,143,227,.15),0 0 0 1px var(--border)}
+.d-bar{background:var(--bg-3);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;gap:8px}
+.d-dot{width:11px;height:11px;border-radius:50%}
+.d-url{flex:1;background:var(--input-bg);border-radius:6px;padding:4px 12px;font-size:11px;color:var(--text-dim);margin:0 14px;text-align:center}
+.d-screen{display:grid;grid-template-columns:180px 1fr;min-height:320px}
+.d-sidebar{background:var(--bg-2);border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.d-nav-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;font-size:11.5px;font-weight:500;color:var(--text-muted);transition:all .2s;cursor:pointer;border:1px solid transparent}
+.d-nav-item svg{width:13px;height:13px;stroke-width:2;flex-shrink:0}
+.d-nav-item.active{background:var(--sky-dim);color:var(--sky-lt);border-color:var(--border-l)}
+.d-nav-item:hover:not(.active){background:var(--input-bg);color:var(--text)}
+.d-main{padding:20px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.d-greeting{font-size:15px;font-weight:700;color:var(--text)}
+.d-greeting span{color:var(--sky-lt)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:var(--bg-3);border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi-label{font-size:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:5px}
+.kpi-value{font-size:20px;font-weight:800;letter-spacing:-1px;line-height:1}
+.kpi-delta{font-size:10px;margin-top:4px;font-weight:600}
+.delta-up{color:var(--green)}.delta-dn{color:var(--red)}
+.d-row{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+.d-card{background:var(--bg-3);border:1px solid var(--border);border-radius:10px;padding:13px}
+.d-card-title{font-size:9px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.spark{display:flex;align-items:flex-end;gap:3px;height:44px;margin-bottom:10px}
+.sp-bar{flex:1;border-radius:2px 2px 0 0}
+.progress-item{margin-bottom:8px}
+.p-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-bottom:3px}
+.p-track{background:var(--bg-4);border-radius:100px;height:5px;overflow:hidden}
+.p-fill{height:100%;border-radius:100px;transition:width 1.8s ease}
+.activity-item{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.act-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.act-text{font-size:10.5px;color:var(--text-muted);flex:1}
+.act-time{font-size:9px;color:var(--text-dim)}
+
+/* float cards */
+.float-card{position:absolute;background:var(--card);border:1.5px solid var(--border-l);border-radius:13px;padding:13px 17px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+[data-theme="light"] .float-card{box-shadow:0 8px 32px rgba(26,143,227,.15)}
+.fc-left{left:-30px;top:60px;animation:floatA 6s ease-in-out infinite}
+.fc-right{right:-28px;bottom:30px;width:92px;padding:10px;animation:floatB 5s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.fc-num{font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--sky-lt);line-height:1}
+.fc-lbl{font-size:10px;color:var(--text-muted);margin-top:2px}
+.fc-ph-item{background:var(--bg-2);border-radius:7px;padding:6px 8px;margin-bottom:5px}
+.fc-ph-label{font-size:8px;color:var(--text-dim);font-weight:600}
+.fc-ph-val{font-size:12px;font-weight:800;color:var(--sky-lt)}
+
+/* ─── MARQUEE ─── */
+.marquee-sec{padding:28px 0;background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.marquee-label{text-align:center;font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.13em;text-transform:uppercase;margin-bottom:18px}
+.mq-wrap{position:relative;overflow:hidden}
+.mq-wrap::before,.mq-wrap::after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.mq-wrap::before{left:0;background:linear-gradient(90deg,var(--bg-2),transparent)}
+.mq-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg-2),transparent)}
+.mq-belt{display:flex;gap:12px;width:max-content;animation:mq 32s linear infinite}
+.mq-belt:hover{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sch-pill{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px;white-space:nowrap;flex-shrink:0;transition:all .2s}
+.sch-pill:hover{border-color:var(--sky);box-shadow:0 0 16px var(--sky-dim)}
+.sch-cr{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.sch-name{font-size:12.5px;font-weight:600;color:var(--text-muted)}
+
+/* ─── STATS BAR ─── */
+.stats-bar{background:var(--card);border-bottom:1px solid var(--border)}
+.stats-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{text-align:center;padding:40px 20px;border-right:1px solid var(--border)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-2px;color:var(--sky-lt);line-height:1;margin-bottom:7px}
+.stat-lbl{font-size:13.5px;color:var(--text-muted);font-weight:500}
+.stat-sub{font-size:11.5px;color:var(--text-dim);margin-top:4px}
+
+/* ─── SECTIONS ─── */
+section{padding:96px 40px}
+.container{max-width:1160px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.section-label::before{content:"";width:18px;height:2px;background:var(--sky);border-radius:2px}
+.section-title{font-size:clamp(28px,4vw,48px);font-weight:900;margin-bottom:14px;color:var(--text);letter-spacing:-1.5px}
+[data-theme="dark"] .section-title{color:#fff}
+.section-sub{font-size:16px;font-weight:400;color:var(--text-muted);max-width:580px;line-height:1.8}
+.tc{text-align:center}.tc .section-sub{margin:0 auto}
+
+/* ─── FADE IN ANIMATION ─── */
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── CURRICULUM BADGES ─── */
+.curr-row{display:flex;gap:10px;flex-wrap:wrap}
+.cb{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;font-size:13px;font-weight:600}
+.cb-blue{background:var(--sky-dim);color:var(--sky-lt);border:1px solid var(--border-l)}
+.cb-gold{background:var(--gold-dim);color:#f59e0b;border:1px solid rgba(212,160,23,.25)}
+.cb-green{background:var(--green-dim);color:#34d399;border:1px solid rgba(24,184,122,.25)}
+
+/* ─── PLATFORM PILLS ─── */
+.plat-row{display:flex;gap:8px;flex-wrap:wrap}
+.plat-pill{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:100px;font-size:12.5px;font-weight:600;background:var(--input-bg);border:1px solid var(--border);color:var(--text-muted);transition:all .2s}
+.plat-pill:hover{border-color:var(--sky);color:var(--sky-lt)}
+
+/* ─── SERVICE CARDS ─── */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px 24px;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.svc-card::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sky),var(--sky-lt));transform:scaleX(0);transition:transform .35s;transform-origin:left}
+.svc-card:hover{border-color:var(--border-l);transform:translateY(-5px);box-shadow:0 20px 48px rgba(0,0,0,.2)}
+[data-theme="light"] .svc-card:hover{box-shadow:0 12px 40px rgba(26,143,227,.12)}
+.svc-card:hover::after{transform:scaleX(1)}
+.svc-icon{width:58px;height:58px;border-radius:15px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:var(--sky-dim);border:1px solid var(--border-l)}
+.svc-icon svg{width:24px;height:24px;stroke-width:2;color:var(--sky-lt)}
+.svc-title{font-size:16.5px;font-weight:700;color:var(--text);margin-bottom:9px;letter-spacing:-.3px}
+[data-theme="dark"] .svc-title{color:#fff}
+.svc-desc{font-size:13px;color:var(--text-muted);line-height:1.7}
+
+/* ─── PRODUCT SLIDER ─── */
+.prod-sec{padding:96px 0;background:var(--bg-2);overflow:hidden}
+.prod-hdr{padding:0 40px;margin-bottom:52px;max-width:1160px;margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap}
+.ptab{padding:8px 20px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);transition:all .25s;color:var(--text-muted);background:none;font-family:inherit}
+.ptab.on{background:var(--sky-dim);border-color:var(--border-l);color:var(--sky-lt)}
+.sldr-wrap{position:relative}
+.sldr-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform}
+.slide{min-width:100%;padding:0 80px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.s-eye{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.s-eye::after{content:"";flex:0 0 28px;height:1px;background:var(--border-l)}
+.s-title{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-2px;margin-bottom:14px;color:var(--text);line-height:1.05}
+[data-theme="dark"] .s-title{color:#fff}
+.s-desc{font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:24px}
+.feat-list{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.feat-item{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--text-muted);line-height:1.6}
+.feat-check{width:20px;height:20px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.feat-check svg{width:11px;height:11px;stroke-width:2.5;color:var(--sky-lt)}
+.s-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.arr-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:var(--card);border:1px solid var(--border-l);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;transition:all .25s;color:var(--text-muted);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.arr-btn svg{width:18px;height:18px;stroke-width:2.5}
+.arr-btn:hover{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff;border-color:var(--sky);box-shadow:var(--shadow-sky);transform:translateY(-50%) scale(1.06)}
+.arr-lft{left:18px}.arr-rgt{right:18px}
+.slide-dots{display:flex;gap:8px;justify-content:center;margin-top:36px}
+.s-dot{width:8px;height:8px;border-radius:100px;background:var(--border-l);transition:all .35s;cursor:pointer;border:none}
+.s-dot.on{width:28px;background:var(--sky)}
+
+/* ─── PROCESS ─── */
+.proc-sec{background:var(--bg-3)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;position:relative}
+.proc-grid::before{content:"";position:absolute;top:26px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--border-l),var(--border-l),transparent)}
+.proc-step{text-align:center;padding:0 20px}
+.proc-num{width:54px;height:54px;background:var(--card);border:1px solid var(--border-l);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--sky-lt);margin:0 auto 22px;position:relative;z-index:1;transition:all .3s}
+.proc-step:hover .proc-num{background:var(--sky-dim);border-color:var(--border-l);box-shadow:0 0 28px var(--sky-glow)}
+.proc-title{font-size:15px;font-weight:700;margin-bottom:9px;color:var(--text)}
+[data-theme="dark"] .proc-title{color:#fff}
+.proc-desc{font-size:13px;color:var(--text-muted);line-height:1.65}
+
+/* ─── TESTIMONIALS ─── */
+.testi-sec{background:var(--bg-2)}
+.testi-outer{overflow:hidden;margin-top:52px}
+.testi-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.testi-slide{min-width:calc(33.333% - 11px);margin-right:16px}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;height:100%;display:flex;flex-direction:column;transition:all .3s}
+.testi-card:hover{border-color:var(--border-l);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.15)}
+[data-theme="light"] .testi-card:hover{box-shadow:0 8px 32px rgba(26,143,227,.1)}
+.testi-stars{color:#fbbf24;font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.testi-text{font-size:14px;color:var(--text-muted);line-height:1.8;margin-bottom:20px;flex:1}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--sky-lt));border:2px solid var(--border-l);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;font-family:inherit}
+.testi-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;font-family:inherit}
+[data-theme="dark"] .testi-name{color:#fff}
+.testi-role{font-size:11.5px;color:var(--text-dim)}
+.testi-ctrl{display:flex;gap:8px}
+.testi-btn{width:40px;height:40px;background:var(--card);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;color:var(--text-muted)}
+.testi-btn svg{width:15px;height:15px;stroke-width:2.5}
+.testi-btn:hover{background:var(--sky-dim);border-color:var(--border-l);color:var(--sky-lt)}
+
+/* ─── COMPARE ─── */
+.cmp-sec{background:var(--bg-3)}
+.cmp-tbl{width:100%;border-collapse:collapse;margin-top:48px}
+.cmp-tbl th{padding:16px 20px;font-size:12.5px;font-weight:700;text-align:center;border-bottom:2px solid var(--border-l);color:var(--text-muted);letter-spacing:.05em;font-family:inherit}
+.cmp-tbl th:first-child{text-align:left;color:var(--text)}
+.cmp-tbl th.hl{color:var(--sky-lt)}
+.cmp-tbl td{padding:14px 20px;font-size:13.5px;border-bottom:1px solid var(--border);color:var(--text-muted);text-align:center;transition:background .2s}
+.cmp-tbl td:first-child{text-align:left;color:var(--text);font-weight:500}
+.cmp-tbl tr:hover td{background:var(--sky-dim)}
+.yes{color:var(--green);font-size:18px}.no{color:var(--red);font-size:18px}
+.cmp-tbl th.hlc,.cmp-tbl td.hlc{background:var(--sky-dim);border-left:1px solid var(--border-l);border-right:1px solid var(--border-l)}
+
+/* ─── PRICING ─── */
+.price-sec{background:var(--bg-2)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;align-items:start}
+.pc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:34px 30px;position:relative;transition:all .3s}
+.pc:hover{border-color:var(--border-l);transform:translateY(-5px)}
+.pc.featured{background:linear-gradient(160deg,var(--bg-3) 0%,var(--bg-2) 100%);border-color:var(--border-l);box-shadow:var(--shadow-sky);animation:pcglow 3.5s ease-in-out infinite}
+@keyframes pcglow{0%,100%{box-shadow:0 0 0 1px rgba(26,143,227,.2),0 24px 64px rgba(0,0,0,.2),0 0 48px rgba(26,143,227,.08)}50%{box-shadow:0 0 0 2px rgba(26,143,227,.35),0 24px 64px rgba(0,0,0,.2),0 0 64px rgba(26,143,227,.16)}}
+.pc-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:5px 18px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff;font-size:11px;font-weight:800;border-radius:100px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;font-family:inherit}
+.pc-name{font-size:12.5px;font-weight:700;color:var(--text-muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-family:inherit}
+
+.pc-div{height:1px;background:var(--border);margin-bottom:22px}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.pc-feat{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text-muted)}
+.pc-ck{width:17px;height:17px;background:var(--green-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pc-ck svg{width:9px;height:9px;stroke-width:3;color:var(--green)}
+.btn-pc{width:100%;padding:13px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit}
+.bpc-outline{background:none;border:1.5px solid var(--border-l);color:var(--text)}
+[data-theme="dark"] .bpc-outline{color:#fff}
+.bpc-outline:hover{background:var(--sky-dim)}
+.bpc-fill{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff;border:none}
+.bpc-fill:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+
+/* ─── FAQ ─── */
+.faq-sec{background:var(--bg-3)}
+.faq-list{max-width:800px;margin:52px auto 0}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-size:15.5px;font-weight:500;padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;gap:16px;transition:color .2s;font-family:inherit}
+[data-theme="dark"] .faq-q{color:#fff}
+.faq-q:hover{color:var(--sky-lt)}
+.faq-icon{width:26px;height:26px;background:var(--input-bg);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;color:var(--text-muted)}
+.faq-icon svg{width:13px;height:13px;stroke-width:2.5}
+.faq-icon.open{background:var(--sky-dim);border-color:var(--border-l);color:var(--sky-lt);transform:rotate(180deg)}
+.faq-ans{overflow:hidden;transition:max-height .4s ease,opacity .3s;max-height:0;opacity:0}
+.faq-ans.open{max-height:260px;opacity:1}
+.faq-ans p{padding:0 0 22px;font-size:14.5px;color:var(--text-muted);line-height:1.8}
+
+/* ─── CTA ─── */
+.cta-sec{text-align:center;padding:96px 40px;background:linear-gradient(160deg,var(--bg-4) 0%,var(--bg-page) 100%);border-top:1px solid var(--border);position:relative;overflow:hidden}
+.cta-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 0%,var(--hero-glow),transparent);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+.cta-contacts{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-top:40px;padding-top:32px;border-top:1px solid var(--border)}
+.cta-contact{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--text-muted)}
+.cta-contact svg{width:16px;height:16px;color:var(--sky-lt);flex-shrink:0}
+
+/* ─── FOOTER ─── */
+.footer{padding:68px 40px 32px;background:var(--bg-page);border-top:1px solid var(--border)}
+[data-theme="light"] .footer{background:#0b1933;color:#e8f2fc}
+[data-theme="light"] .footer .f-col-title{color:rgba(255,255,255,.4)}
+[data-theme="light"] .footer .f-link{color:rgba(122,168,203,.85)}
+[data-theme="light"] .footer .f-link:hover{color:#38b6ff}
+[data-theme="light"] .footer .footer-bot{color:rgba(122,168,203,.5);border-color:rgba(255,255,255,.07)}
+[data-theme="light"] .footer .brand-desc{color:rgba(122,168,203,.7)}
+.footer-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.brand-desc{font-size:13.5px;color:var(--text-muted);margin-top:14px;max-width:280px;line-height:1.8}
+[data-theme="dark"] .brand-desc{color:#7aa8cb}
+.soc-row{display:flex;gap:8px;margin-top:18px}
+.soc-btn{width:36px;height:36px;background:var(--input-bg);border:1px solid var(--border-w);border-radius:9px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text-muted);cursor:pointer;text-decoration:none}
+[data-theme="light"] .soc-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1);color:rgba(122,168,203,.7)}
+.soc-btn:hover{background:var(--sky);border-color:var(--sky);color:#fff;transform:translateY(-2px)}
+.soc-btn svg{width:15px;height:15px;stroke-width:2}
+.f-col-title{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.13em;text-transform:uppercase;margin-bottom:16px;font-family:inherit}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-link{font-size:13.5px;color:var(--text-muted);transition:color .2s}
+.f-link:hover{color:var(--sky-lt)}
+.footer-bot{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:26px;border-top:1px solid var(--border-w);font-size:12.5px;color:var(--text-dim);flex-wrap:wrap;gap:12px}
+
+/* ─── FLOATERS ─── */
+.floaters{position:fixed;bottom:26px;right:26px;z-index:150;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fl-btn{display:flex;align-items:center;gap:9px;padding:11px 20px;border-radius:100px;border:none;cursor:pointer;font-size:13.5px;font-weight:700;transition:all .25s;box-shadow:0 6px 24px rgba(0,0,0,.3);white-space:nowrap;font-family:inherit}
+.fl-btn svg{width:16px;height:16px;stroke-width:2.5;flex-shrink:0}
+.fl-primary{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff}
+.fl-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-sky)}
+.fl-wa{background:#25d366;color:#fff}
+.fl-wa:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.35)}
+.scroll-top{position:fixed;bottom:26px;left:26px;width:42px;height:42px;background:var(--card);border:1px solid var(--border-l);border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--text-muted);opacity:0;pointer-events:none;box-shadow:var(--shadow)}
+.scroll-top svg{width:16px;height:16px;stroke-width:2.5}
+.scroll-top.vis{opacity:1;pointer-events:all}
+.scroll-top:hover{background:var(--sky);color:#fff;border-color:var(--sky);transform:translateY(-2px)}
+
+/* ── MODAL (Login) ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fovr .25s ease}
+@keyframes fovr{from{opacity:0}to{opacity:1}}
+.modal-box{background:var(--card);border:1px solid var(--border-l);border-radius:var(--radius-lg);padding:40px;max-width:440px;width:100%;box-shadow:0 48px 120px rgba(0,0,0,.5);animation:mup .3s ease;position:relative}
+@keyframes mup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.modal-close:hover{color:var(--text);background:var(--bg-4)}
+.modal-close svg{width:14px;height:14px;stroke-width:2.5}
+.modal-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.modal-tag{font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;font-family:inherit}
+.modal-title{font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px}
+[data-theme="dark"] .modal-title{color:#fff}
+.modal-sub{font-size:13.5px;color:var(--text-muted);margin-bottom:26px;line-height:1.65}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+.f-inp{width:100%;padding:12px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:inherit}
+.f-inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-dim)}
+.f-inp::placeholder{color:var(--text-dim)}
+.f-inp-wrap{position:relative}
+.f-inp-wrap .f-inp{padding-right:44px}
+.toggle-pw{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;padding:4px;transition:color .2s}
+.toggle-pw:hover{color:var(--text)}
+.toggle-pw svg{width:16px;height:16px;stroke-width:2}
+.f-submit{width:100%;padding:13px;margin-top:4px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:9px}
+.f-submit:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.f-submit:disabled{opacity:.6;pointer-events:none}
+.f-submit svg{width:16px;height:16px;stroke-width:2.5}
+.login-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:9px;padding:11px 14px;font-size:13px;color:#f87171;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.login-error svg{width:15px;height:15px;stroke-width:2;flex-shrink:0}
+.login-help{text-align:center;margin-top:18px;font-size:13px;color:var(--text-muted)}
+.login-help a{color:var(--sky-lt);font-weight:600}
+.login-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-dim);font-size:12px}
+.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.btn-wa-login{width:100%;padding:12px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.btn-wa-login:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-wa-login svg{width:16px;height:16px;stroke-width:2}
+
+/* ─── MODAL ─── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fovr .25s ease}
+@keyframes fovr{from{opacity:0}to{opacity:1}}
+.modal-box{background:var(--card);border:1px solid var(--border-l);border-radius:var(--radius-lg);padding:38px;max-width:500px;width:100%;box-shadow:0 48px 120px rgba(0,0,0,.5);animation:mup .3s ease;position:relative;max-height:92vh;overflow-y:auto}
+@keyframes mup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.modal-close:hover{background:var(--bg-4);color:var(--text)}
+.modal-close svg{width:14px;height:14px;stroke-width:2.5}
+.modal-tag{font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;font-family:inherit}
+.modal-title{font-size:24px;font-weight:800;color:var(--text);margin-bottom:7px}
+[data-theme="dark"] .modal-title{color:#fff}
+.modal-sub{font-size:13.5px;color:var(--text-muted);margin-bottom:24px;line-height:1.65}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+.f-inp{width:100%;padding:11px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:inherit}
+.f-inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-dim)}
+.f-inp::placeholder{color:var(--text-dim)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.f-submit{width:100%;padding:13px;margin-top:8px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;font-family:inherit}
+.f-submit:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.success-box{text-align:center;padding:28px 0}
+.success-box svg{width:54px;height:54px;color:var(--sky-lt);margin:0 auto 18px}
+.success-box h3{font-size:22px;font-weight:800;color:var(--text);margin-bottom:9px}
+[data-theme="dark"] .success-box h3{color:#fff}
+.success-box p{color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:22px}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .slide{padding:0 60px;gap:40px}
+  .float-card{display:none}
+}
+@media(max-width:960px){
+  .nav-links,.btn-signin,.btn-cta-nav{display:none}
+  .hbg{display:flex}
+  .nav-srch{flex:0 0 150px}
+  section{padding:64px 24px}
+  .slide{grid-template-columns:1fr;padding:0 32px;gap:24px}
+  .slide .slide-vis{order:-1}
+  .proc-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .proc-grid::before{display:none}
+  .testi-slide{min-width:calc(100% - 16px)}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-bot{flex-direction:column;text-align:center}
+  .pgrid,.svc-grid{grid-template-columns:1fr}
+  .topbar{padding:8px 16px;font-size:12px}
+  .floaters{bottom:16px;right:16px}
+  .d-sidebar{display:none}
+  .d-screen{grid-template-columns:1fr}
+  .kpi-grid,.d-row{grid-template-columns:1fr 1fr}
+  .f-row{grid-template-columns:1fr}
+  .hero{height:auto;min-height:100svh;padding:100px 24px 60px;flex-direction:column}
+.hero-content{flex-direction:column;gap:32px}
+.hero-left{align-items:center;text-align:center}
+.hero h1{font-size:clamp(36px,8vw,56px)}
+.h-pills,.hero-actions,.hero-trust{justify-content:center}
+.hero-right{width:100%}
+}
+@media(max-width:600px){
+  .hero h1{letter-spacing:-2px}
+  .stats-inner{grid-template-columns:1fr}
+  .hero{padding:72px 20px 48px}
+  .cta-contacts{gap:20px;flex-direction:column;align-items:center}
+}
+  </style>
+</head>
+<body>
+<div id="app">
+
+<!-- NAV -->
+<nav class="nav" :class="{sc:scrolled}">
+  <a href="index.html" class="nav-logo">
+    <div>
+      <div class="logo-text">SAMIS</div>
+      <div class="logo-sub">School Management</div>
+    </div>
+  </a>
+
+  <div class="nav-srch">
+    <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input type="text" placeholder="Search features..." v-model="searchQ" @focus="searchOpen=true" @blur="closeSearch" autocomplete="off" maxlength="80"/>
+    <div class="srch-drop" v-if="searchOpen && searchQ.length>1">
+      <div class="sr-item" v-for="r in searchResults" :key="r.label" @mousedown.prevent="goTo(r.href)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:13px;height:13px;stroke-width:2;color:var(--sky-lt)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        {{ r.label }}
+      </div>
+      <div class="sr-item" v-if="searchResults.length===0" style="color:var(--text-dim)">No results found</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="more.html">More</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="icon-btn" @click="toggleTheme" :title="theme==='dark'?'Switch to Light':'Switch to Dark'">
+      <svg v-if="theme==='dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="btn-signin" @click="openLogin">Login</button>
+<button class="btn-cta-nav" @click="openModal">Get Started Free</button>
+    <button class="hbg" :class="{open:mobOpen}" @click="mobOpen=!mobOpen"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mob-menu" :class="{open:mobOpen}" @click.self="mobOpen=false">
+<a href="index.html" @click="mobOpen=false">Home</a>
+<a href="about.html" @click="mobOpen=false">About Us</a>
+<a href="services.html" @click="mobOpen=false">Services</a>
+<a href="products.html" @click="mobOpen=false">Products</a>
+<a href="contact.html" @click="mobOpen=false">Contact Us</a>
+<a href="more.html" @click="mobOpen=false">More</a>
+  <div class="mob-sep"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button style="padding:14px;background:none;border:1.5px solid var(--border-l);color:var(--text);border-radius:11px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit" @click="openLogin;mobOpen=false">Login</button>
+    <button style="padding:14px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;color:#fff;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit" @click="openModal;mobOpen=false">Get Started Free</button>
+  </div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+  <button class="icon-btn" @click="toggleTheme"><svg v-if="theme==='dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px;height:16px"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg><svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px;height:16px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+</div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-belt">
+    <template v-for="n in 2">
+      <div class="t-item" v-for="item in ticker" :key="n+item.text"><div class="t-dot"></div>{{ item.text }} <strong>{{ item.val }}</strong></div>
+    </template>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar" v-if="showTopbar">
+  <span>🎉 New: SAMIS Parent Portal is live — parents view results and fee balances online. <a href="#" @click.prevent="openModal">Try it free →</a></span>
+  <button class="topbar-x" @click="showTopbar=false">✕</button>
+</div>
+
+  <!-- PAGE SECTIONS -->
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+
+    <!-- LEFT: text content -->
+    <div class="hero-left">
+      <div class="hero-badge"><div class="b-pulse"></div>Kenya's #1 School Management Platform — 8-4-4 &amp; CBC Integrated</div>
+      <h1>Run your school.<br/><span class="hl">Smarter.</span><br/>Everywhere.</h1>
+      <p class="hero-sub">SAMIS is Kenya's most trusted school management platform — Academics, Finance, and Inventory in one system that works on mobile, web, desktop, and offline.</p>
+      <p class="hero-sub2">Staff enter marks on phones, bursars receipt fees on laptops, principals view dashboards from anywhere. All connected. All in real time.</p>
+      <div class="h-pills">
+        <div class="h-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>8-4-4 System</div>
+        <div class="h-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>CBC Integrated</div>
+        <div class="h-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>Mobile App</div>
+        <div class="h-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Web Portal</div>
+        <div class="h-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Desktop App</div>
+        <div class="h-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Works Offline</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-hero bh-primary" @click="openModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Free Demo
+        </button>
+        <a class="btn-hero bh-ghost" href="https://youtube.com/@samis" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="5,3 19,12 5,21 5,3"/></svg>
+          Watch Demo
+        </a>
+        <button class="btn-hero bh-outline" @click="scrollTo('#products')">
+          Explore Platform
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19,12 12,19 5,12"/></svg>
+        </button>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-lbl">Trusted by admins at</span>
+        <div class="trust-avs">
+          <div class="t-av">JM</div><div class="t-av">PO</div><div class="t-av">AW</div><div class="t-av">KN</div><div class="t-av">+</div>
+        </div>
+        <div class="trust-rating">
+          <span class="stars">★★★★★</span>
+          <span class="trust-txt">4.9 — 500+ schools</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: 3 images -->
+    <div class="hero-right">
+      <div class="hero-img-card tall">
+        <img src="images/hero-1.jpg" alt="image 1"/>
+      </div>
+      <div class="hero-img-card wide-row">
+        <div class="hero-img-card">
+          <img src="images/hero-2.jpg" alt="image 2"/>
+        </div>
+        <div class="hero-img-card">
+          <img src="images/hero-3.jpg" alt="image 3"/>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SCHOOL MARQUEE -->
+<div class="marquee-sec">
+  <div class="marquee-label">Trusted by leading schools across all 47 counties in Kenya</div>
+  <div class="mq-wrap">
+    <div class="mq-belt">
+      <div class="sch-pill" v-for="(s,i) in schoolsX2" :key="i">
+        <div class="sch-cr" :style="{background:s.color}">{{ s.init }}</div>
+        <div class="sch-name">{{ s.name }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item fade-in" v-for="(s,i) in stats" :key="s.num" :class="'d'+i">
+      <div class="stat-num">{{ s.num }}</div>
+      <div class="stat-lbl">{{ s.lbl }}</div>
+      <div class="stat-sub">{{ s.sub }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRICULUM + PLATFORM -->
+<section style="background:var(--bg-2);padding:68px 40px">
+  <div class="container fade-in tc">
+    <div class="section-label" style="justify-content:center">Curriculum Support</div>
+    <h2 class="section-title">Built for both 8-4-4 and CBC — simultaneously</h2>
+    <p class="section-sub">The only school system in Kenya that runs both curricula in one school, one account, one dashboard. No switching. No compromise.</p>
+    <div class="curr-row" style="justify-content:center;margin-top:26px">
+      <div class="cb cb-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>8-4-4 — Full KNEC Analysis, Grade Books, National Exams</div>
+      <div class="cb cb-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>CBC — Strands, Competencies, Portfolios, Rubrics</div>
+      <div class="cb cb-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2"><polyline points="20,6 9,17 4,12"/></svg>Run both simultaneously in one school</div>
+    </div>
+    <div class="plat-row" style="justify-content:center;margin-top:16px">
+      <div class="plat-pill" v-for="p in platforms" :key="p.label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:13px;height:13px;stroke-width:2" v-html="p.icon"></svg>
+        {{ p.label }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE CARDS -->
+<section style="background:var(--bg-page)">
+  <div class="container">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">Our Services</div>
+      <h2 class="section-title">Complete school management, one platform</h2>
+      <p class="section-sub">Three powerful modules working together — on any device, any time, anywhere in Kenya.</p>
+    </div>
+    <div class="svc-grid fade-in d1">
+      <div class="svc-card" v-for="svc in services" :key="svc.title">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" v-html="svc.icon"></svg></div>
+        <div class="svc-title">{{ svc.title }}</div>
+        <div class="svc-desc">{{ svc.desc }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT SLIDER -->
+<div class="prod-sec" id="products">
+  <div class="prod-hdr fade-in">
+    <div>
+      <div class="section-label">Products</div>
+      <h2 class="section-title">Three modules. One powerful school.</h2>
+      <p class="section-sub">Choose what your school needs today. All modules connect seamlessly across app, web and desktop.</p>
+    </div>
+    <div class="ptabs">
+      <button class="ptab" v-for="(t,i) in prodTabs" :key="i" :class="{on:prodIdx===i}" @click="prodIdx=i">{{ t }}</button>
+    </div>
+  </div>
+  <div class="sldr-wrap">
+    <button class="arr-btn arr-lft" @click="prodIdx>0&&prodIdx--" :style="{opacity:prodIdx===0?.3:1}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>
+    </button>
+    <div style="overflow:hidden">
+      <div class="sldr-track" :style="{transform:`translateX(-${prodIdx*100}%)`}">
+        <div class="slide" v-for="(prod,i) in products" :key="i">
+          <div class="fade-in">
+            <div class="s-eye">0{{ i+1 }} / {{ prod.tag }}</div>
+            <h2 class="s-title">{{ prod.title }}</h2>
+            <p class="s-desc">{{ prod.desc }}</p>
+            <div class="feat-list">
+              <div class="feat-item" v-for="f in prod.features" :key="f">
+                <div class="feat-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20,6 9,17 4,12"/></svg></div>
+                <span>{{ f }}</span>
+              </div>
+            </div>
+            <div class="s-ctas">
+              <button class="btn-hero bh-primary" style="font-size:14px;padding:11px 22px" @click="openModal">Book Free Demo</button>
+              <a href="products.html" style="font-size:14px;font-weight:600;color:var(--sky-lt);display:flex;align-items:center;gap:6px">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+            </div>
+          </div>
+          <div class="slide-vis" style="display:flex;align-items:center;justify-content:center" v-html="prod.visual"></div>
+        </div>
+      </div>
+    </div>
+    <button class="arr-btn arr-rgt" @click="prodIdx<products.length-1&&prodIdx++" :style="{opacity:prodIdx===products.length-1?.3:1}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </button>
+  </div>
+  <div class="slide-dots">
+    <button class="s-dot" v-for="(t,i) in prodTabs" :key="i" :class="{on:prodIdx===i}" @click="prodIdx=i"></button>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="proc-sec">
+  <div class="container">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">How It Works</div>
+      <h2 class="section-title">Up and running in 4 simple steps</h2>
+      <p class="section-sub">From demo to full deployment — most schools are live within 48 hours. Our team handles everything.</p>
+    </div>
+    <div class="proc-grid fade-in d1">
+      <div class="proc-step" v-for="s in steps" :key="s.n">
+        <div class="proc-num">{{ s.n }}</div>
+        <div class="proc-title">{{ s.title }}</div>
+        <p class="proc-desc">{{ s.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <div class="container">
+    <div class="fade-in" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:52px">
+      <div>
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">What school leaders say</h2>
+      </div>
+      <div class="testi-ctrl">
+        <button class="testi-btn" @click="testiIdx>0&&testiIdx--"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg></button>
+        <button class="testi-btn" @click="testiIdx<testimonials.length-3&&testiIdx++"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></button>
+      </div>
+    </div>
+    <div class="testi-outer fade-in">
+      <div class="testi-track" :style="{transform:`translateX(calc(-${testiIdx*(100/3)}% - ${testiIdx*5.4}px))`}">
+        <div class="testi-slide" v-for="t in testimonials" :key="t.name">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"{{ t.text }}"</p>
+            <div class="testi-author">
+              <div class="testi-av">{{ t.init }}</div>
+              <div>
+                <div class="testi-name">{{ t.name }}</div>
+                <div class="testi-role">{{ t.role }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="cmp-sec" id="compare">
+  <div class="container">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">Why SAMIS</div>
+      <h2 class="section-title">SAMIS vs. the alternatives</h2>
+      <p class="section-sub">See exactly why 500+ Kenyan schools chose SAMIS over spreadsheets and other software.</p>
+    </div>
+    <div style="overflow-x:auto;margin-top:0">
+      <table class="cmp-tbl fade-in">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Spreadsheets</th>
+            <th>Other Software</th>
+            <th class="hl hlc">✦ SAMIS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in compareRows" :key="r[0]">
+            <td>{{ r[0] }}</td>
+            <td><span :class="r[1]?'yes':'no'">{{ r[1]?'✓':'✗' }}</span></td>
+            <td><span :class="r[2]?'yes':'no'">{{ r[2]?'✓':'✗' }}</span></td>
+            <td class="hlc"><span class="yes">✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a href="compare.html" class="btn-hero bh-outline" style="display:inline-flex;text-decoration:none">View Full Comparison <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px;height:16px;stroke-width:2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="price-sec" id="pricing">
+  <div class="container">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">Pricing</div>
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-sub">Contact us for a custom quote tailored to your school's size and needs. No hidden fees, ever.</p>
+    </div>
+    <div class="pgrid fade-in d1">
+      <div class="pc" v-for="plan in plans" :key="plan.name" :class="{featured:plan.featured}">
+        <div class="pc-badge" v-if="plan.badge">{{ plan.badge }}</div>
+        <div class="pc-name">{{ plan.name }}</div>
+        <div class="pc-div"></div>
+        <ul class="pc-feats">
+          <li class="pc-feat" v-for="f in plan.features" :key="f">
+            <div class="pc-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg></div>
+            {{ f }}
+          </li>
+        </ul>
+        <button class="btn-pc" :class="plan.featured?'bpc-fill':'bpc-outline'" @click="openModal">{{ plan.cta }}</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a href="pricing.html" style="font-size:14px;font-weight:600;color:var(--sky-lt);display:inline-flex;align-items:center;gap:6px;text-decoration:none">View full pricing details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="container">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">FAQ</div>
+      <h2 class="section-title">Questions we get all the time</h2>
+      <p class="section-sub">Can't find your answer? Chat with us on WhatsApp — we reply in minutes.</p>
+    </div>
+    <div class="faq-list fade-in d1">
+      <div class="faq-item" v-for="(q,i) in faqs" :key="i">
+        <button class="faq-q" @click="faqOpen=faqOpen===i?null:i">
+          {{ q.q }}
+          <div class="faq-icon" :class="{open:faqOpen===i}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6,9 12,15 18,9"/></svg>
+          </div>
+        </button>
+        <div class="faq-ans" :class="{open:faqOpen===i}"><p>{{ q.a }}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-inner fade-in">
+    <div class="section-label" style="justify-content:center">Get Started Today</div>
+    <h2 class="section-title" style="font-size:clamp(32px,5vw,60px)">Ready to transform your school?</h2>
+    <p class="section-sub" style="margin:0 auto 36px;color:var(--text-muted)">Join 500+ schools already running smarter with SAMIS. Book a free demo — we'll show you exactly how it works for your school.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-hero bh-primary" @click="openModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Free Demo
+      </button>
+      <a class="btn-hero bh-ghost" href="https://wa.me/254711082779" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp Us
+      </a>
+      <a class="btn-hero bh-outline" href="contact.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.61 4.9 2 2 0 0 1 3.6 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l.87-.87"/></svg>
+        Call Us
+      </a>
+    </div>
+    <div class="cta-contacts">
+      <div class="cta-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>+254 711 082 779</div>
+      <div class="cta-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>samis.co.ke</div>
+      <div class="cta-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>info@samis.co.ke</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FLOATERS -->
+<div class="floaters" v-if="scrolled">
+  <button class="fl-btn fl-primary" @click="openModal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Book Free Demo
+  </button>
+  <a class="fl-btn fl-wa" href="https://wa.me/254711082779?text=Hello%20SAMIS%2C%20I'd%20like%20to%20book%20a%20demo%20for%20my%20school." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    WhatsApp Us
+  </a>
+</div>
+<button class="scroll-top" :class="{vis:scrolled}" @click="goTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5,12 12,5 19,12"/></svg>
+</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal-bg" v-if="loginOpen" @click.self="loginOpen=false">
+  <div class="modal-box">
+    <button class="modal-close" @click="loginOpen=false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+
+    <div v-if="!loggedIn">
+      <div class="modal-logo">
+        <div class="logo-text" style="font-size:24px">SAMIS</div>
+      </div>
+      <div class="modal-tag">School Portal</div>
+      <h3 class="modal-title"></h3>Login to your account</h3>
+      <p class="modal-sub">Enter your SAMIS username and password provided by your system administrator.</p>
+
+      <!-- Error -->
+      <div class="login-error" v-if="loginError">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{ loginError }}
+      </div>
+
+      <div class="fg">
+        <label class="fl">Username</label>
+        <input class="f-inp" v-model="loginForm.username" placeholder="Enter your username" maxlength="80" autocomplete="username" @keyup.enter="submitLogin"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <div class="f-inp-wrap">
+          <input class="f-inp" :type="showPw?'text':'password'" v-model="loginForm.password" placeholder="Enter your password" maxlength="100" autocomplete="current-password" @keyup.enter="submitLogin"/>
+          <button class="toggle-pw" @click="showPw=!showPw" type="button">
+            <svg v-if="!showPw" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="f-submit" @click="submitLogin" :disabled="loginLoading">
+        <div class="spin" v-if="loginLoading"></div>
+        <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10,17 15,12 10,7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        {{ loginLoading ? 'Signing in...' : 'Login' }}
+      </button>
+
+      <div class="login-divider">or</div>
+      <a class="btn-wa-login" href="https://wa.me/254711082779?text=Hello%20SAMIS%2C%20I%20need%20help%20accessing%20my%20account." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Contact Support on WhatsApp
+      </a>
+
+      <div class="login-help">Don't have an account? <a href="index.html#pricing" @click="loginOpen=false">Book a free demo →</a></div>
+    </div>
+
+    <!-- Logged In State -->
+    <div v-else style="text-align:center;padding:20px 0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:52px;height:52px;color:var(--green);margin:0 auto 16px;stroke-width:1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      <h3 style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px">Welcome back!</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:22px">You are signed in as <strong style="color:var(--sky-lt)">{{ loginForm.username }}</strong>. Redirecting to your dashboard...</p>
+      <div class="spin" style="margin:0 auto;border-color:rgba(26,143,227,.3);border-top-color:var(--sky-lt)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" v-if="modalOpen" @click.self="modalOpen=false">
+  <div class="modal-box">
+    <button class="modal-close" @click="modalOpen=false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div v-if="!formDone">
+      <div class="modal-tag">Free Demo Request</div>
+      <h3 class="modal-title">See SAMIS in action for your school</h3>
+      <p class="modal-sub">Fill in the details below and our team will WhatsApp you within the hour to schedule your free demo.</p>
+      <div class="f-row">
+        <div class="fg"><label class="fl">School Name</label><input class="f-inp" v-model="form.school" placeholder="e.g. Alliance High School" maxlength="120"/></div>
+        <div class="fg"><label class="fl">County</label><input class="f-inp" v-model="form.county" placeholder="e.g. Kiambu" maxlength="60"/></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">Your Name</label><input class="f-inp" v-model="form.name" placeholder="Principal / Bursar / IT Admin" maxlength="80"/></div>
+        <div class="fg"><label class="fl">Phone (WhatsApp)</label><input class="f-inp" v-model="form.phone" placeholder="07XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Module of Interest</label>
+        <select class="f-inp" v-model="form.module">
+          <option value="">Select module...</option>
+          <option>Academics (8-4-4)</option>
+          <option>Academics (CBC)</option>
+          <option>Academics (Both 8-4-4 and CBC)</option>
+          <option>Finance</option>
+          <option>Inventory</option>
+          <option>Full Suite (All 3 Modules)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Preferred Platform</label>
+        <select class="f-inp" v-model="form.platform">
+          <option value="">Select platform...</option>
+          <option>Mobile App (Android)</option>
+          <option>Web Portal</option>
+          <option>Desktop Application</option>
+          <option>All Platforms</option>
+        </select>
+      </div>
+      <button class="f-submit" @click="submitForm">Send Demo Request via WhatsApp →</button>
+    </div>
+    <div class="success-box" v-else>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+      <h3>Request Sent!</h3>
+      <p>Your demo request has been sent to our team on WhatsApp. We'll contact you within the hour to schedule your free demo session.</p>
+      <button class="btn-hero bh-primary" @click="modalOpen=false">Done</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="logo-text" style="font-size:26px">SAMIS</div>
+      <p class="brand-desc">Kenya's most trusted school management software since 2013. Supporting 8-4-4 and CBC across all 47 counties on mobile, web, and desktop.</p>
+      <div class="soc-row">
+        <a class="soc-btn" href="https://youtube.com/@samis" target="_blank" rel="noopener" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg></a>
+        <a class="soc-btn" href="https://facebook.com/samiske" target="_blank" rel="noopener" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a class="soc-btn" href="https://twitter.com/samiske" target="_blank" rel="noopener" title="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a class="soc-btn" href="https://wa.me/254711082779" target="_blank" rel="noopener" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a class="soc-btn" href="https://instagram.com/samiske" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Products</div>
+      <ul class="f-links">
+        <li><a href="products.html" class="f-link">SAMIS Academics</a></li>
+        <li><a href="products.html" class="f-link">SAMIS Finance</a></li>
+        <li><a href="products.html" class="f-link">SAMIS Inventory</a></li>
+        <li><a href="#" class="f-link">Android Mobile App</a></li>
+        <li><a href="#" class="f-link">Web Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Company</div>
+      <ul class="f-links">
+        <li><a href="#" class="f-link">About Us</a></li>
+        <li><a href="#" class="f-link">Blog</a></li>
+        <li><a href="#" class="f-link">Documentation</a></li>
+        <li><a href="#" class="f-link">Developer API</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Support</div>
+      <ul class="f-links">
+        <li><a href="contact.html" class="f-link">Contact Us</a></li>
+        <li><a href="#" class="f-link">User Forums</a></li>
+        <li><a href="#" class="f-link">Changelog</a></li>
+        <li><a href="#" class="f-link">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Follow Us</div>
+      <ul class="f-links">
+        <li><a href="https://youtube.com/@samis" target="_blank" rel="noopener" class="f-link">YouTube</a></li>
+        <li><a href="https://facebook.com/samiske" target="_blank" rel="noopener" class="f-link">Facebook</a></li>
+        <li><a href="https://twitter.com/samiske" target="_blank" rel="noopener" class="f-link">Twitter / X</a></li>
+        <li><a href="https://wa.me/254711082779" target="_blank" rel="noopener" class="f-link">WhatsApp</a></li>
+        <li><a href="https://instagram.com/samiske" target="_blank" rel="noopener" class="f-link">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 SAMIS Software Ltd. All rights reserved.</span>
+    <span>Built for Kenyan schools — trusted across all 47 counties.</span>
+  </div>
+</footer>
+
+</div><!-- /#app -->
+
+<script>
+  const { createApp, ref, reactive, computed, onMounted, watch } = Vue;
+
+  createApp({
+    setup() {
+      // ── State ──
+    const scrolled = ref(false);
+    const mobOpen = ref(false);
+    const modalOpen = ref(false);
+    const formDone = ref(false);
+    const showTopbar = ref(true);
+    const faqOpen = ref(null);
+    const prodIdx = ref(0);
+    const testiIdx = ref(0);
+    const lang = ref('en');
+    const theme = ref('dark');
+    const searchQ = ref('');
+    const searchOpen = ref(false);
+    const barWidths = reactive({});
+
+    const form = reactive({ school:'', county:'', name:'', phone:'', module:'', platform:'' });
+
+    // ── Theme ──
+    function toggleTheme() {
+      theme.value = theme.value === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme.value);
+      localStorage.setItem('samis-theme', theme.value);
+    }
+
+    // ── Scroll ──
+    function onScroll() { scrolled.value = window.scrollY > 60; }
+    function goTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function scrollTo(id) { document.querySelector(id)?.scrollIntoView({ behavior:'smooth' }); }
+
+    // ── Modal ──
+    function openModal() { modalOpen.value = true; formDone.value = false; mobOpen.value = false; }
+
+    // ── WhatsApp form submit ──
+    function submitForm() {
+      if (!form.school || !form.name || !form.phone) {
+        alert('Please fill in School Name, Your Name, and Phone number.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `Hello SAMIS Team! 👋\n\n` +
+        `I'd like to book a FREE demo.\n\n` +
+        `🏫 School: ${form.school}\n` +
+        `📍 County: ${form.county || 'Not specified'}\n` +
+        `👤 Name: ${form.name}\n` +
+        `📱 Phone: ${form.phone}\n` +
+        `📦 Module: ${form.module || 'Not specified'}\n` +
+        `💻 Platform: ${form.platform || 'Not specified'}\n\n` +
+        `Please get in touch at your earliest convenience. Thank you!`
+      );
+      window.open(`https://wa.me/254711082779?text=${msg}`, '_blank');
+      formDone.value = true;
+    }
+
+    // ── Search ──
+    const searchIndex = [
+      { label:'SAMIS Academics — 8-4-4 marks entry', href:'products.html' },
+      { label:'SAMIS Academics — CBC portfolios', href:'products.html' },
+      { label:'SAMIS Finance — fee receipting', href:'products.html' },
+      { label:'SAMIS Finance — supplier management', href:'products.html' },
+      { label:'SAMIS Inventory — store tracking', href:'products.html' },
+      { label:'Mobile App — Android marks entry', href:'products.html' },
+      { label:'Pricing plans', href:'pricing.html' },
+      { label:'Compare SAMIS vs spreadsheets', href:'compare.html' },
+      { label:'Contact us', href:'contact.html' },
+      { label:'Book a free demo', href:'#' },
+    ];
+    const searchResults = computed(() =>
+      searchQ.value.length < 2 ? [] :
+      searchIndex.filter(r => r.label.toLowerCase().includes(searchQ.value.toLowerCase())).slice(0,5)
+    );
+    function closeSearch() { setTimeout(() => { searchOpen.value = false; }, 150); }
+    function goTo(href) { if (href === '#') openModal(); else window.location.href = href; }
+
+    // ── Scroll observer ──
+    function initObserver() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+    }
+
+    // ── Progress bars animate ──
+    function animateBars() {
+      progressBars.forEach(p => {
+        setTimeout(() => { barWidths[p.label] = p.pct; }, 600);
+      });
+    }
+
+    // ── Data ──
+    const ticker = [
+      { text:'Schools on SAMIS', val:'500+' },
+      { text:'Students Managed', val:'840,000+' },
+      { text:'Fees Receipted', val:'KSh 12B+' },
+      { text:'Reports Generated', val:'2.4M+' },
+      { text:'SMS to Parents', val:'18M+' },
+      { text:'Counties Covered', val:'All 47' },
+      { text:'Rating', val:'4.9 / 5' },
+      { text:'Curricula Supported', val:'8-4-4 & CBC' },
+    ];
+
+    const sidebarItems = [
+      { label:'Students', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>' },
+      { label:'Academics', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' },
+      { label:'Finance', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' },
+      { label:'Inventory', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>' },
+      { label:'SMS', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+      { label:'Reports', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>' },
+    ];
+
+    const kpis = [
+      { label:'Total Students', value:'1,842', color:'var(--sky-lt)', delta:'↑ 12 this week', up:true },
+      { label:'Fee Collection', value:'84%', color:'var(--green)', delta:'↑ 6% vs last term', up:true },
+      { label:'Pending Fees', value:'KSh 680K', color:'#f87171', delta:'↓ 23 students', up:false },
+      { label:'SMS Sent', value:'1,842', color:'#fbbf24', delta:'Results batch', up:true },
+    ];
+
+    const sparkBars = [35, 52, 70, 88, 62, 36, 18];
+    const progressBars = [
+      { label:'Form 1', pct:92, color:'var(--green)' },
+      { label:'Form 2', pct:78, color:'var(--sky-lt)' },
+      { label:'Form 3', pct:65, color:'#fbbf24' },
+    ];
+    progressBars.forEach(p => { barWidths[p.label] = 0; });
+
+    const activities = [
+      { text:'Marks entered — Form 4A', color:'var(--green)', time:'2m ago' },
+      { text:'Fee receipt #4821', color:'var(--sky-lt)', time:'15m ago' },
+      { text:'SMS batch sent — 1,842', color:'#fbbf24', time:'1h ago' },
+      { text:'CBC portfolio updated', color:'#a78bfa', time:'3h ago' },
+      { text:'Stock alert — Paper A4', color:'var(--red)', time:'5h ago' },
+    ];
+
+    const schools = [
+      { name:'Alliance High School', init:'AH', color:'#1a8fe3' },
+      { name:'Starehe Boys Centre', init:'SB', color:'#18b87a' },
+      { name:'Kenya High School', init:'KH', color:'#d4a017' },
+      { name:'Mang\'u High School', init:'MG', color:'#7c3aed' },
+      { name:'Nairobi School', init:'NS', color:'#ef4444' },
+      { name:'Limuru Girls School', init:'LG', color:'#0891b2' },
+      { name:'Maseno School', init:'MS', color:'#d97706' },
+      { name:'Kisumu Girls High', init:'KG', color:'#059669' },
+      { name:'Chavakali High School', init:'CH', color:'#dc2626' },
+      { name:'Meru School', init:'ME', color:'#7c3aed' },
+      { name:'Lenana School', init:'LS', color:'#1a8fe3' },
+      { name:'Pangani Girls', init:'PG', color:'#18b87a' },
+    ];
+    const schoolsX2 = [...schools, ...schools];
+
+    const stats = [
+      { num:'500+', lbl:'Schools on SAMIS', sub:'Across all 47 counties' },
+      { num:'840K+', lbl:'Students Managed', sub:'Active records this year' },
+      { num:'KSh 12B+', lbl:'Fees Receipted', sub:'Through SAMIS Finance' },
+      { num:'18M+', lbl:'SMS to Parents', sub:'Results and fee alerts' },
+    ];
+
+    const platforms = [
+      { label:'Android App', icon:'<rect x="5" y="2" width="14" height="20" rx="2"/>' },
+      { label:'Web Portal', icon:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
+      { label:'Windows Desktop', icon:'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>' },
+      { label:'Works Offline', icon:'<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><line x1="12" y1="20" x2="12.01" y2="20"/>' },
+      { label:'SMS to Parents', icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+    ];
+
+    const services = [
+      { title:'SAMIS Academics', icon:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', desc:'Full 8-4-4 and CBC support. Admission, streams, mobile marks entry, KNEC analysis, CBC portfolios, and SMS results to parents.' },
+      { title:'SAMIS Finance', icon:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>', desc:'Fee structures, digital receipts, supplier management, payment vouchers, full financial reports, and automatic SMS fee reminders.' },
+      { title:'SAMIS Inventory', icon:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27,6.96 12,12.01 20.73,6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>', desc:'Multi-store tracking — kitchen, lab, stationery, uniforms. Auto reorder alerts, purchase orders, supplier management, and audit reports.' },
+      { title:'Mobile App', icon:'<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>', desc:'Enter exam marks from your phone. Teachers record CBC assessments in the field. Results sync instantly — no laptop needed anywhere.' },
+    ];
+
+    const prodTabs = ['Academics', 'Finance', 'Inventory'];
+    const products = [
+      {
+        tag:'ACADEMICS',
+        title:'SAMIS Academics',
+        desc:'Manage the full student journey from admission to final results — for both 8-4-4 and CBC. Enter marks on your phone, generate KNEC reports in seconds, and send results to parents via SMS.',
+        features:[
+          'Full 8-4-4: streams, subjects, KNEC analysis, grade books',
+          'Full CBC: strands, sub-strands, competencies, portfolios, rubrics',
+          'Run both curricula simultaneously in one school',
+          'Mobile app marks entry — no laptop needed in the field',
+          'One-click KNEC and MoE report generation',
+          'Broadcast exam results to all parents via SMS instantly',
+        ],
+        visual:`<svg width="100%" viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="220" cy="150" rx="185" ry="125" fill="rgba(26,143,227,0.05)"/>
+          <rect x="50" y="30" width="268" height="175" rx="13" fill="rgba(11,25,51,.92)" stroke="rgba(26,143,227,.3)" stroke-width="1.5"/>
+          <rect x="50" y="30" width="268" height="33" rx="13" fill="rgba(15,34,68,.95)"/>
+          <rect x="50" y="50" width="268" height="13" fill="rgba(15,34,68,.95)"/>
+          <circle cx="70" cy="46" r="5" fill="#ff5f57"/><circle cx="84" cy="46" r="5" fill="#febc2e"/><circle cx="98" cy="46" r="5" fill="#28c840"/>
+          <text x="184" y="44" text-anchor="middle" fill="rgba(122,168,203,.7)" font-size="9">Alliance High — Exam Analysis</text>
+          <rect x="70" y="114" width="20" height="60" rx="3" fill="rgba(26,143,227,.25)"/>
+          <rect x="98" y="96" width="20" height="78" rx="3" fill="rgba(26,143,227,.5)"/>
+          <rect x="126" y="80" width="20" height="94" rx="3" fill="#38b6ff"/>
+          <rect x="154" y="100" width="20" height="74" rx="3" fill="rgba(24,184,122,.65)"/>
+          <rect x="182" y="84" width="20" height="90" rx="3" fill="#18b87a"/>
+          <rect x="210" y="105" width="20" height="69" rx="3" fill="rgba(212,160,23,.6)"/>
+          <rect x="238" y="90" width="20" height="84" rx="3" fill="#d4a017"/>
+          <rect x="70" y="74" width="66" height="19" rx="6" fill="rgba(26,143,227,.15)" stroke="rgba(26,143,227,.25)" stroke-width="1"/>
+          <text x="103" y="87" text-anchor="middle" fill="#38b6ff" font-size="10" font-weight="700">Mean: 9.4</text>
+          <rect x="284" y="44" width="136" height="104" rx="11" fill="rgba(11,25,51,.95)" stroke="rgba(26,143,227,.28)" stroke-width="1.5"/>
+          <text x="300" y="64" fill="#38b6ff" font-size="9" font-weight="700">CBC REPORT CARD</text>
+          <text x="300" y="88" fill="rgba(122,168,203,.8)" font-size="8">Competency: Achieved</text>
+          <text x="300" y="100" fill="rgba(122,168,203,.8)" font-size="8">Strand Score: Excellent</text>
+          <text x="300" y="112" fill="rgba(122,168,203,.8)" font-size="8">Portfolio: Updated</text>
+          <text x="376" y="134" text-anchor="end" fill="#18b87a" font-size="19" font-weight="800">EE</text>
+          <rect x="24" y="158" width="118" height="68" rx="11" fill="rgba(11,25,51,.95)" stroke="rgba(26,143,227,.28)" stroke-width="1.5"/>
+          <text x="50" y="187" text-anchor="middle" fill="#38b6ff" font-size="11" font-weight="800">1842</text>
+          <text x="74" y="177" fill="rgba(232,242,252,.9)" font-size="9" font-weight="600">Students</text>
+          <text x="74" y="189" fill="rgba(122,168,203,.7)" font-size="8">Active this term</text>
+          <rect x="294" y="208" width="128" height="56" rx="11" fill="rgba(24,184,122,.1)" stroke="rgba(24,184,122,.22)" stroke-width="1"/>
+          <text x="310" y="228" fill="#18b87a" font-size="9" font-weight="700">SMS SENT</text>
+          <text x="310" y="242" fill="rgba(122,168,203,.8)" font-size="8">Results to 1,842 parents</text>
+          <text x="310" y="255" fill="rgba(58,92,122,.9)" font-size="8">2 minutes ago</text>
+        </svg>`
+      },
+      {
+        tag:'FINANCE',
+        title:'SAMIS Finance',
+        desc:'Give your bursar a platform that makes every shilling transparent and audit-ready. Receipts, fee structures, supplier invoices, and payment vouchers — all in one place, accessible from anywhere.',
+        features:[
+          'Customisable fee structures per class and stream',
+          'Instant digital receipts with automatic SMS to parents',
+          'Supplier management and payment vouchers',
+          'Full financial reports — income, expenditure, balance sheet',
+          'Automatic SMS fee reminders to parents with balances',
+          'Bursary and scholarship management tools',
+        ],
+        visual:`<svg width="100%" viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="220" cy="150" rx="185" ry="125" fill="rgba(24,184,122,0.04)"/>
+          <rect x="38" y="24" width="292" height="192" rx="13" fill="rgba(11,25,51,.92)" stroke="rgba(26,143,227,.28)" stroke-width="1.5"/>
+          <rect x="38" y="24" width="292" height="33" rx="13" fill="rgba(15,34,68,.95)"/>
+          <rect x="38" y="44" width="292" height="13" fill="rgba(15,34,68,.95)"/>
+          <circle cx="58" cy="40" r="5" fill="#ff5f57"/><circle cx="72" cy="40" r="5" fill="#febc2e"/><circle cx="86" cy="40" r="5" fill="#28c840"/>
+          <text x="184" y="40" text-anchor="middle" fill="rgba(122,168,203,.7)" font-size="9">SAMIS Finance — Bursary Dashboard</text>
+          <circle cx="122" cy="144" r="52" fill="none" stroke="rgba(26,143,227,.15)" stroke-width="17"/>
+          <circle cx="122" cy="144" r="52" fill="none" stroke="#38b6ff" stroke-width="17" stroke-dasharray="205 121" stroke-linecap="round" transform="rotate(-90 122 144)"/>
+          <circle cx="122" cy="144" r="52" fill="none" stroke="#18b87a" stroke-width="17" stroke-dasharray="86 240" stroke-linecap="round" transform="rotate(58 122 144)"/>
+          <text x="122" y="140" text-anchor="middle" fill="rgba(232,242,252,.9)" font-size="10.5" font-weight="700">KSh 4.2M</text>
+          <text x="122" y="154" text-anchor="middle" fill="rgba(122,168,203,.7)" font-size="8.5">Collected</text>
+          <rect x="198" y="104" width="9" height="9" rx="2" fill="#38b6ff"/>
+          <text x="212" y="113" fill="rgba(122,168,203,.8)" font-size="9">Paid (84%)</text>
+          <rect x="198" y="122" width="9" height="9" rx="2" fill="#18b87a"/>
+          <text x="212" y="131" fill="rgba(122,168,203,.8)" font-size="9">Partial (11%)</text>
+          <rect x="198" y="140" width="9" height="9" rx="2" fill="rgba(26,143,227,.2)"/>
+          <text x="212" y="149" fill="rgba(122,168,203,.8)" font-size="9">Pending (5%)</text>
+          <text x="68" y="206" fill="rgba(122,168,203,.7)" font-size="8.5">Receipt #4821 — John Kamau — KSh 45,000</text>
+          <rect x="258" y="197" width="38" height="13" rx="4" fill="rgba(24,184,122,.15)"/>
+          <text x="277" y="207" text-anchor="middle" fill="#18b87a" font-size="7.5" font-weight="700">PAID</text>
+          <rect x="298" y="40" width="118" height="106" rx="11" fill="rgba(11,25,51,.95)" stroke="rgba(26,143,227,.28)" stroke-width="1.5"/>
+          <text x="357" y="52" text-anchor="middle" fill="#38b6ff" font-size="8.5" font-weight="700">FEE RECEIPT</text>
+          <text x="313" y="76" fill="rgba(122,168,203,.8)" font-size="8">Aisha Odhiambo</text>
+          <text x="313" y="88" fill="rgba(122,168,203,.8)" font-size="8">Form 3 North</text>
+          <text x="313" y="100" fill="rgba(122,168,203,.8)" font-size="8">KSh 52,000</text>
+          <text x="355" y="126" text-anchor="middle" fill="#18b87a" font-size="11" font-weight="800">PAID ✓</text>
+          <rect x="14" y="210" width="140" height="68" rx="11" fill="rgba(217,64,64,.07)" stroke="rgba(217,64,64,.2)" stroke-width="1"/>
+          <text x="30" y="230" fill="#f87171" font-size="9" font-weight="700">Outstanding</text>
+          <text x="30" y="244" fill="rgba(122,168,203,.8)" font-size="8.5">23 students pending</text>
+          <text x="30" y="258" fill="rgba(232,242,252,.9)" font-size="13" font-weight="800">KSh 680K</text>
+          <text x="30" y="272" fill="rgba(58,92,122,.9)" font-size="8">SMS reminders sent</text>
+        </svg>`
+      },
+      {
+        tag:'INVENTORY',
+        title:'SAMIS Inventory',
+        desc:'Track every item across every store in your school — from the kitchen to the lab. Get automatic reorder alerts before you run out and keep your procurement fully auditable.',
+        features:[
+          'Multi-store tracking — kitchen, lab, stationery, uniforms, sports',
+          'Automatic low-stock alerts and reorder notifications',
+          'Purchase order generation and supplier management',
+          'Full audit trail — who issued what, when, and to whom',
+          'Damaged goods and disposal records',
+          'Monthly and termly inventory reports',
+        ],
+        visual:`<svg width="100%" viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="220" cy="150" rx="185" ry="125" fill="rgba(26,143,227,0.04)"/>
+          <rect x="30" y="22" width="312" height="208" rx="13" fill="rgba(11,25,51,.92)" stroke="rgba(26,143,227,.28)" stroke-width="1.5"/>
+          <rect x="30" y="22" width="312" height="33" rx="13" fill="rgba(15,34,68,.95)"/>
+          <rect x="30" y="42" width="312" height="13" fill="rgba(15,34,68,.95)"/>
+          <circle cx="50" cy="38" r="5" fill="#ff5f57"/><circle cx="64" cy="38" r="5" fill="#febc2e"/><circle cx="78" cy="38" r="5" fill="#28c840"/>
+          <text x="186" y="38" text-anchor="middle" fill="rgba(122,168,203,.7)" font-size="9">SAMIS Inventory — Store Manager</text>
+          <rect x="30" y="55" width="312" height="19" fill="rgba(15,34,68,.8)"/>
+          <text x="50" y="68" fill="rgba(58,92,122,.9)" font-size="8" font-weight="700">ITEM</text>
+          <text x="210" y="68" fill="rgba(58,92,122,.9)" font-size="8" font-weight="700">QTY</text>
+          <text x="265" y="68" fill="rgba(58,92,122,.9)" font-size="8" font-weight="700">STATUS</text>
+          <text x="50" y="93" fill="rgba(232,242,252,.9)" font-size="8.5">Exercise Books (Ruled)</text><text x="210" y="93" fill="rgba(232,242,252,.9)" font-size="8.5">2,400</text>
+          <rect x="258" y="84" width="44" height="13" rx="4" fill="rgba(24,184,122,.13)"/><text x="280" y="94" text-anchor="middle" fill="#18b87a" font-size="7.5" font-weight="700">OK</text>
+          <rect x="30" y="101" width="312" height="1" fill="rgba(26,143,227,.1)"/>
+          <text x="50" y="117" fill="rgba(232,242,252,.9)" font-size="8.5">Lab Chemicals (Set A)</text><text x="210" y="117" fill="rgba(232,242,252,.9)" font-size="8.5">48</text>
+          <rect x="258" y="108" width="44" height="13" rx="4" fill="rgba(212,160,23,.13)"/><text x="280" y="118" text-anchor="middle" fill="#d4a017" font-size="7.5" font-weight="700">LOW</text>
+          <rect x="30" y="125" width="312" height="1" fill="rgba(26,143,227,.1)"/>
+          <text x="50" y="141" fill="rgba(232,242,252,.9)" font-size="8.5">Printer Paper (A4 Reams)</text><text x="210" y="141" fill="rgba(232,242,252,.9)" font-size="8.5">6</text>
+          <rect x="258" y="132" width="44" height="13" rx="4" fill="rgba(217,64,64,.12)"/><text x="280" y="142" text-anchor="middle" fill="#f87171" font-size="7.5" font-weight="700">REORDER</text>
+          <rect x="30" y="149" width="312" height="1" fill="rgba(26,143,227,.1)"/>
+          <text x="50" y="165" fill="rgba(232,242,252,.9)" font-size="8.5">School Uniforms (Sets)</text><text x="210" y="165" fill="rgba(232,242,252,.9)" font-size="8.5">340</text>
+          <rect x="258" y="156" width="44" height="13" rx="4" fill="rgba(24,184,122,.13)"/><text x="280" y="166" text-anchor="middle" fill="#18b87a" font-size="7.5" font-weight="700">OK</text>
+          <rect x="30" y="173" width="312" height="1" fill="rgba(26,143,227,.1)"/>
+          <text x="50" y="189" fill="rgba(232,242,252,.9)" font-size="8.5">Cooking Gas (Cylinders)</text><text x="210" y="189" fill="rgba(232,242,252,.9)" font-size="8.5">3</text>
+          <rect x="258" y="180" width="44" height="13" rx="4" fill="rgba(217,64,64,.12)"/><text x="280" y="190" text-anchor="middle" fill="#f87171" font-size="7.5" font-weight="700">REORDER</text>
+          <rect x="30" y="197" width="312" height="1" fill="rgba(26,143,227,.1)"/>
+          <text x="50" y="213" fill="rgba(58,92,122,.9)" font-size="7.5">248 items tracked — 2 items need reordering</text>
+          <rect x="318" y="34" width="116" height="96" rx="11" fill="rgba(11,25,51,.95)" stroke="rgba(26,143,227,.28)" stroke-width="1.5"/>
+          <text x="334" y="54" fill="#38b6ff" font-size="8.5" font-weight="700">ORDER #2841</text>
+          <text x="334" y="74" fill="rgba(122,168,203,.8)" font-size="8">Edu Supplies Ltd</text>
+          <text x="334" y="86" fill="rgba(122,168,203,.8)" font-size="8">12 items ordered</text>
+          <text x="334" y="99" fill="rgba(232,242,252,.9)" font-size="10.5" font-weight="800">KSh 84,500</text>
+          <rect x="334" y="106" width="82" height="13" rx="4" fill="rgba(26,143,227,.12)"/>
+          <text x="375" y="116" text-anchor="middle" fill="#38b6ff" font-size="7.5" font-weight="700">IN TRANSIT</text>
+          <rect x="12" y="212" width="138" height="66" rx="11" fill="rgba(26,143,227,.07)" stroke="rgba(26,143,227,.2)" stroke-width="1"/>
+          <text x="28" y="232" fill="#38b6ff" font-size="9" font-weight="700">Auto-Alert Active</text>
+          <text x="28" y="246" fill="rgba(122,168,203,.8)" font-size="8.5">2 items need reordering</text>
+          <text x="28" y="259" fill="rgba(122,168,203,.8)" font-size="8.5">Supplier email drafted</text>
+          <text x="28" y="272" fill="rgba(58,92,122,.9)" font-size="8">Awaiting approval</text>
+        </svg>`
+      },
+    ];
+
+    const steps = [
+      { n:'01', title:'Book a Free Demo', desc:'Schedule a 30-minute online session with our team. We show you exactly how SAMIS works for your type and size of school.' },
+      { n:'02', title:'We Set Up Your School', desc:'Our team configures SAMIS with your school\'s classes, streams, fee structures, and staff accounts. Usually done in 24 hours.' },
+      { n:'03', title:'Staff Get Trained', desc:'We train your principal, HODs, class teachers, and bursar — in person or online. Most schools are fully live in 48 hours.' },
+      { n:'04', title:'Run Your School', desc:'Go live. Marks entry on phones, fees receipted instantly, parents get SMS updates. Our support team is always on standby.' },
+    ];
+
+    const testimonials = [
+      { name:'James Mwangi', role:'Principal, Starehe Boys Centre', init:'JM', text:'SAMIS has completely transformed how we manage exams and fee collection. What used to take our bursar a week now takes a single afternoon. The SMS to parents feature alone has reduced our fee defaulters by 40%.' },
+      { name:'Patricia Odhiambo', role:'HOD Academics, Kenya High School', init:'PO', text:'The CBC portfolio system is brilliant. Our teachers can record assessments on their phones during lessons and the reports generate automatically. Parents appreciate the transparency of seeing their children\'s competency levels in real time.' },
+      { name:'Abraham Wafula', role:'Bursar, Maseno School', init:'AW', text:'I was skeptical about switching from our old system but the SAMIS team set everything up within two days. Fee receipting is now instant, parents get SMS confirmation immediately, and my end-of-term reports are one click.' },
+      { name:'Dr. Kimani Njoroge', role:'Principal, Mang\'u High School', init:'KN', text:'Running both 8-4-4 and CBC in one system seemed impossible before SAMIS. Now our Form 1s are on CBC and seniors are on 8-4-4 and everything is in one dashboard. The KNEC analysis reports are exactly what we needed for our BOM meetings.' },
+      { name:'Lilian Achieng', role:'IT Coordinator, Kisumu Girls High', init:'LA', text:'The offline capability is what sold us. Our internet connection is unreliable but teachers can still enter marks and data syncs when connectivity returns. SAMIS clearly understands the Kenyan school reality.' },
+      { name:'Robert Kamau', role:'Principal, Chavakali High School', init:'RK', text:'Inventory management was our biggest headache — food stores, stationery, lab chemicals all in different books. SAMIS now tracks everything in one place and the auto-reorder alerts mean we never run out of critical supplies.' },
+    ];
+
+    const compareRows = [
+      ['8-4-4 Exam Analysis', false, true],
+      ['CBC Portfolio Management', false, false],
+      ['Fee Receipting with SMS', false, true],
+      ['Mobile App for Teachers', false, false],
+      ['Works Offline', false, false],
+      ['Inventory Management', false, true],
+      ['Parent SMS Notifications', false, true],
+      ['Multi-curriculum (8-4-4 + CBC)', false, false],
+      ['Kenya-specific (KNEC, MoE)', false, false],
+      ['Dedicated Support Team', false, true],
+    ];
+
+    const plans = [
+      {
+        name:'Starter',
+        featured:false,
+        badge:null,
+        cta:'Get Started',
+        features:['SAMIS Academics (one curriculum)', 'Web portal access', 'SMS to parents', 'Basic fee receipting', 'Email support'],
+      },
+      {
+        name:'School',
+        featured:true,
+        badge:'Most Popular',
+        cta:'Book Free Demo',
+        features:['Full Academics (8-4-4 + CBC)', 'Finance module included', 'Mobile App for teachers', 'Unlimited SMS to parents', 'Offline capability', 'Priority support + training'],
+      },
+      {
+        name:'Enterprise',
+        featured:false,
+        badge:null,
+        cta:'Contact Us',
+        features:['Everything in School plan', 'SAMIS Inventory module', 'Multi-branch management', 'Custom integrations', 'Dedicated account manager', 'On-site training visits'],
+      },
+    ];
+
+    const faqs = [
+      { q:'Does SAMIS work for both 8-4-4 and CBC schools?', a:'Yes — SAMIS is the only school management system in Kenya built to run both curricula simultaneously. You can have Form 1-3 on CBC and Form 4+ on 8-4-4 in the same dashboard. Both have full support: KNEC grade books for 8-4-4, and strands, competencies, rubrics, and portfolios for CBC.' },
+      { q:'Does it work offline? Our internet connection is unreliable.', a:'Absolutely. The SAMIS desktop application and mobile app both work fully offline. Teachers can enter marks, bursars can receipt fees, and inventory can be updated without internet. Everything syncs automatically the next time a connection is available. This was a design priority from day one.' },
+      { q:'How long does it take to get started?', a:'Most schools are fully live within 48 hours of signing up. Our team handles all the configuration — your classes, streams, subjects, fee structures, and staff accounts. We then train your team in person or online. You book a demo today, and you could be running by Thursday.' },
+      { q:'What platforms is SAMIS available on?', a:'SAMIS is available as an Android mobile app (for marks entry and on-the-go access), a web portal (accessible from any browser on any device), and a Windows desktop application (ideal for bursars and administrators). All three sync with the same data in real time.' },
+      { q:'How does the WhatsApp / SMS to parents work?', a:'SAMIS sends automatic SMS messages to parents for exam results, fee receipts, and fee balance reminders. Results can be broadcast to all parents in the school with a single click immediately after marks are entered. Fee receipts go out the moment a payment is recorded. Parents always know what\'s happening.' },
+      { q:'Is there a free trial or demo?', a:'Yes — we offer a completely free, no-obligation demo session where we show you SAMIS live using a school similar to yours. After the demo, you can also request a 30-day trial on your own data. Book via the button on this page and our team will reach out within the hour.' },
+    ];
+
+    onMounted(() => {
+      // Restore saved theme
+      const saved = localStorage.getItem('samis-theme') || 'dark';
+      theme.value = saved;
+      document.documentElement.setAttribute('data-theme', saved);
+
+      // Scroll listener
+      window.addEventListener('scroll', onScroll);
+
+      // Intersection observer for fade-ins
+      setTimeout(initObserver, 100);
+
+      // Animate progress bars after mount
+      setTimeout(animateBars, 800);
+    });
+
+      return {scrolled, mobOpen, modalOpen, formDone, showTopbar, faqOpen,
+      prodIdx, testiIdx, lang, theme, searchQ, searchOpen, barWidths, form,
+      toggleTheme, goTop, scrollTo, openModal, submitForm,
+      closeSearch, goTo, searchResults,
+      ticker, sidebarItems, kpis, sparkBars, progressBars, activities,
+      schools, schoolsX2, stats, platforms, services,
+      prodTabs, products, steps, testimonials, compareRows, plans, faqs,};
+    }
+  }).mount('#app');
+</script>
+</body>
+</html>

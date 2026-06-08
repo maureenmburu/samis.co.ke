@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Contact SAMIS — Get in touch for a free demo, support, or sales enquiry. Kenya's #1 school management software. WhatsApp, phone, email, or visit our Nairobi office."/>
+<title>Contact Us — SAMIS School Management Software</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js" crossorigin="anonymous"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;line-height:1.6;transition:background .35s,color .35s}
+h1,h2,h3,h4{line-height:1.08;font-weight:800;letter-spacing:-.5px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:inherit}
+
+/* ── TOKENS ── */
+:root{
+  --sky:#1a8fe3;--sky-lt:#38b6ff;--sky-vivid:#0ea5e9;
+  --sky-glow:rgba(26,143,227,.35);--sky-dim:rgba(26,143,227,.14);
+  --green:#18b87a;--green-dim:rgba(24,184,122,.13);
+  --red:#ef4444;--gold:#d4a017;--gold-dim:rgba(212,160,23,.13);
+  --radius:14px;--radius-lg:20px;
+  --shadow-sky:0 12px 40px rgba(26,143,227,.3);
+}
+
+/* ── DARK ── */
+[data-theme="dark"]{
+  --bg-page:#060d1a;--bg-2:#0b1933;--bg-3:#0f2244;--bg-4:#162e5c;
+  --card:#0f2244;--card2:#0b1933;
+  --text:#e8f2fc;--text-muted:#7aa8cb;--text-dim:#3a5c7a;
+  --border:rgba(26,143,227,.15);--border-l:rgba(26,143,227,.3);--border-w:rgba(255,255,255,.07);
+  --nav-bg:rgba(6,13,26,.88);--input-bg:#162e5c;
+  --shadow:0 8px 32px rgba(0,0,0,.5);
+  --hero-from:#060d1a;--hero-mid:#0b1933;--hero-to:#0f2244;
+  --hero-glow:rgba(26,143,227,.18);--grid-line:rgba(26,143,227,.05);
+  --topbar-from:#0f2244;--topbar-to:#1a8fe3;
+}
+
+/* ── LIGHT ── */
+[data-theme="light"]{
+  --bg-page:#f0f6ff;--bg-2:#dbeeff;--bg-3:#ffffff;--bg-4:#c8e2f7;
+  --card:#ffffff;--card2:#f0f6ff;
+  --text:#060d1a;--text-muted:#1a4a6e;--text-dim:#4a7fa0;
+  --border:rgba(26,143,227,.2);--border-l:rgba(26,143,227,.4);--border-w:rgba(26,143,227,.1);
+  --nav-bg:rgba(240,246,255,.92);--input-bg:#e8f4fd;
+  --shadow:0 8px 32px rgba(26,143,227,.1);
+  --hero-from:#f0f6ff;--hero-mid:#dbeeff;--hero-to:#c8e2f7;
+  --hero-glow:rgba(26,143,227,.1);--grid-line:rgba(26,143,227,.07);
+  --topbar-from:#1a4a6e;--topbar-to:#1a8fe3;
+}
+
+body{background:var(--bg-page);color:var(--text)}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;padding:0 36px;height:68px;display:flex;align-items:center;gap:16px;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transition:all .3s}
+.nav.sc{box-shadow:0 4px 40px rgba(0,0,0,.2);border-bottom-color:var(--border-l)}
+.logo-text{font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--sky-lt),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px}
+.logo-sub{font-size:9px;font-weight:600;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;justify-content:flex-end;flex:1}
+.nav-links a{padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--text-muted);border-radius:8px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--sky-lt);background:var(--sky-dim)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang-tog{display:flex;background:var(--input-bg);border:1px solid var(--border);border-radius:100px;padding:3px;gap:2px}
+.lang-btn{padding:4px 10px;font-size:11.5px;font-weight:700;border-radius:100px;cursor:pointer;color:var(--text-muted);background:none;transition:all .2s}
+.lang-btn.on{background:var(--sky);color:#fff}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.icon-btn:hover{background:var(--bg-3);color:var(--text);border-color:var(--border-l)}
+.icon-btn svg{width:16px;height:16px;stroke-width:2}
+.btn-signin{padding:8px 16px;font-size:13.5px;font-weight:500;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:9px;transition:all .2s;cursor:pointer}
+.btn-signin:hover{color:var(--text);background:var(--input-bg);border-color:var(--border-l)}
+.btn-cta-nav{padding:9px 20px;font-size:13.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border-radius:9px;transition:all .2s;white-space:nowrap;border:none}
+.btn-cta-nav:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.hbg{display:none;flex-direction:column;gap:5px;padding:8px;background:none;border:none}
+.hbg span{width:22px;height:2px;background:var(--text-muted);border-radius:2px;transition:all .3s;display:block}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--bg-page);z-index:190;padding:84px 24px 32px;flex-direction:column;gap:4px;overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:14px 16px;font-size:16px;font-weight:500;color:var(--text-muted);border-radius:10px;border:1px solid transparent;transition:all .2s}
+.mob-menu a:hover{color:var(--text);background:var(--card);border-color:var(--border)}
+.mob-sep{height:1px;background:var(--border);margin:12px 0}
+
+/* ── PAGE HERO ── */
+.page-hero{padding:80px 40px 64px;background:linear-gradient(180deg,var(--hero-from) 0%,var(--hero-mid) 60%,var(--hero-to) 100%);position:relative;overflow:hidden;text-align:center}
+.hero-glow{position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(circle,var(--hero-glow) 0%,transparent 65%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 20%,transparent 75%)}
+.hero-content{position:relative;z-index:1}
+.page-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:100px;font-size:12px;font-weight:600;color:var(--sky-lt);margin-bottom:22px;animation:fadeUp .6s ease both}
+.page-hero h1{font-size:clamp(38px,6vw,76px);font-weight:900;letter-spacing:-3px;color:var(--text);margin-bottom:16px;animation:fadeUp .6s .08s ease both}
+[data-theme="dark"] .page-hero h1{color:#fff}
+.hl{background:linear-gradient(135deg,var(--sky-lt),var(--sky-vivid));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-hero p{font-size:16.5px;color:var(--text-muted);max-width:560px;margin:0 auto;line-height:1.8;animation:fadeUp .6s .16s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CONTACT CHANNELS ── */
+.channels-bar{background:var(--bg-2);border-bottom:1px solid var(--border);padding:0}
+.channels-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.channel-item{padding:28px 24px;border-right:1px solid var(--border);display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .25s;text-decoration:none}
+.channel-item:last-child{border-right:none}
+.channel-item:hover{background:var(--sky-dim)}
+.ch-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border-l)}
+.ch-icon svg{width:20px;height:20px;stroke-width:2}
+.ch-label{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.ch-value{font-size:14px;font-weight:700;color:var(--text)}
+[data-theme="dark"] .ch-value{color:#fff}
+.ch-sub{font-size:11.5px;color:var(--text-muted);margin-top:1px}
+
+/* ── MAIN SECTION ── */
+.contact-main{padding:72px 40px 96px;background:var(--bg-page)}
+.contact-container{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+
+/* ── LEFT COLUMN ── */
+.section-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.section-label::before{content:"";width:18px;height:2px;background:var(--sky);border-radius:2px}
+.contact-title{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-1.5px;margin-bottom:14px;color:var(--text);line-height:1.05}
+[data-theme="dark"] .contact-title{color:#fff}
+.contact-sub{font-size:15.5px;color:var(--text-muted);line-height:1.8;margin-bottom:36px}
+
+/* ── CONTACT CARDS ── */
+.contact-cards{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;gap:16px;text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
+.ccard::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--sky-lt),var(--sky));transform:scaleY(0);transition:transform .3s;transform-origin:bottom}
+.ccard:hover{border-color:var(--border-l);transform:translateX(4px)}
+.ccard:hover::after{transform:scaleY(1)}
+.ccard-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border-l)}
+.ccard-icon svg{width:19px;height:19px;stroke-width:2}
+.ccard-body{flex:1}
+.ccard-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+[data-theme="dark"] .ccard-title{color:#fff}
+.ccard-value{font-size:13.5px;color:var(--sky-lt);font-weight:600}
+.ccard-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.ccard-arr{color:var(--text-dim);transition:all .3s}
+.ccard:hover .ccard-arr{color:var(--sky-lt);transform:translateX(3px)}
+.ccard-arr svg{width:16px;height:16px;stroke-width:2}
+
+/* ── OFFICE INFO ── */
+.office-box{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:28px}
+.office-title{font-size:12px;font-weight:700;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.office-title::before{content:"";width:14px;height:1.5px;background:var(--sky-lt);border-radius:2px}
+.office-details{display:flex;flex-direction:column;gap:12px}
+.od-item{display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:var(--text-muted);line-height:1.6}
+.od-item svg{width:15px;height:15px;color:var(--sky-lt);flex-shrink:0;margin-top:2px;stroke-width:2}
+
+/* ── HOURS TABLE ── */
+.hours-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.hours-header{background:var(--bg-3);padding:14px 20px;font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border);font-size:13.5px}
+.hours-row:last-child{border-bottom:none}
+.hours-day{color:var(--text-muted);font-weight:500}
+.hours-time{font-weight:700;color:var(--text)}
+[data-theme="dark"] .hours-time{color:#fff}
+.hours-time.open{color:var(--green)}
+.hours-time.closed{color:var(--red)}
+
+/* ── RIGHT COLUMN — FORM ── */
+.form-card{background:var(--card);border:1px solid var(--border-l);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow)}
+.form-tabs{display:flex;gap:6px;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:32px}
+.ftab{flex:1;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;color:var(--text-muted);background:none;border:none;transition:all .25s;font-family:inherit;text-align:center}
+.ftab.on{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff;box-shadow:0 4px 16px rgba(26,143,227,.3)}
+.ftab:hover:not(.on){color:var(--text);background:var(--bg-3)}
+.form-head{margin-bottom:28px}
+.form-head-tag{font-size:10.5px;font-weight:700;color:var(--sky-lt);letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.form-head-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.5px}
+[data-theme="dark"] .form-head-title{color:#fff}
+.form-head-sub{font-size:13.5px;color:var(--text-muted);line-height:1.65}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+.f-inp{width:100%;padding:11px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;font-family:inherit}
+.f-inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-dim)}
+.f-inp::placeholder{color:var(--text-dim)}
+textarea.f-inp{resize:vertical;min-height:100px;line-height:1.6}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-submit{width:100%;padding:13px;margin-top:8px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit}
+.f-submit:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.f-submit svg{width:16px;height:16px;stroke-width:2.5}
+.wa-btn{width:100%;padding:13px;margin-top:10px;background:#25d366;border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;text-decoration:none}
+.wa-btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(37,211,102,.35)}
+.wa-btn svg{width:16px;height:16px;stroke-width:2}
+.form-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text-dim);font-size:12px;font-weight:500}
+.form-divider::before,.form-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.success-box{text-align:center;padding:32px 0}
+.success-icon{width:58px;height:58px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.success-icon svg{width:26px;height:26px;color:var(--sky-lt)}
+.success-box h3{font-size:22px;font-weight:800;color:var(--text);margin-bottom:9px}
+[data-theme="dark"] .success-box h3{color:#fff}
+.success-box p{color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:24px;max-width:340px;margin-left:auto;margin-right:auto}
+.btn-done{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;border-radius:11px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all .25s;font-family:inherit}
+.btn-done:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+
+/* ── MAP / LOCATION ── */
+.map-sec{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 40px}
+.map-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:center}
+.map-info h2{font-size:clamp(24px,3vw,38px);font-weight:900;letter-spacing:-1.5px;color:var(--text);margin-bottom:14px}
+[data-theme="dark"] .map-info h2{color:#fff}
+.map-info p{font-size:14.5px;color:var(--text-muted);line-height:1.8;margin-bottom:28px}
+.directions-list{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.dir-item{display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:var(--text-muted)}
+.dir-num{width:24px;height:24px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--sky-lt);flex-shrink:0;margin-top:1px}
+.btn-directions{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:10px;color:var(--sky-lt);font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none}
+.btn-directions:hover{background:rgba(26,143,227,.22);transform:translateY(-1px)}
+.btn-directions svg{width:15px;height:15px;stroke-width:2.5}
+.map-frame{border-radius:var(--radius-lg);overflow:hidden;border:1.5px solid var(--border-l);box-shadow:var(--shadow);background:var(--card);min-height:340px;display:flex;align-items:center;justify-content:center;position:relative}
+.map-placeholder{text-align:center;padding:40px}
+.map-placeholder svg{width:40px;height:40px;color:var(--sky-lt);margin:0 auto 14px}
+.map-placeholder p{font-size:14px;color:var(--text-muted)}
+.map-placeholder strong{color:var(--text);display:block;font-size:16px;font-weight:700;margin-bottom:8px}
+[data-theme="dark"] .map-placeholder strong{color:#fff}
+.map-embed{width:100%;height:340px;border:none;filter:grayscale(20%) saturate(0.8)}
+[data-theme="dark"] .map-embed{filter:invert(90%) hue-rotate(180deg) saturate(0.7) brightness(0.85)}
+
+/* ── TEAM SECTION ── */
+.team-sec{padding:72px 40px;background:var(--bg-3)}
+.team-inner{max-width:1160px;margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px;text-align:center;transition:all .3s}
+.team-card:hover{border-color:var(--border-l);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.15)}
+[data-theme="light"] .team-card:hover{box-shadow:0 8px 32px rgba(26,143,227,.1)}
+.team-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--sky-lt));border:2px solid var(--border-l);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;margin:0 auto 14px}
+.team-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
+[data-theme="dark"] .team-name{color:#fff}
+.team-role{font-size:12px;color:var(--text-dim);margin-bottom:12px;letter-spacing:.04em}
+.team-contact{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--sky-dim);border:1px solid var(--border-l);border-radius:100px;font-size:12px;font-weight:600;color:var(--sky-lt);text-decoration:none;transition:all .2s}
+.team-contact:hover{background:rgba(26,143,227,.22)}
+.team-contact svg{width:12px;height:12px;stroke-width:2}
+
+/* ── FAQ ── */
+.faq-sec{background:var(--bg-2);border-top:1px solid var(--border);padding:72px 40px}
+.faq-inner{max-width:900px;margin:0 auto}
+.tc{text-align:center}
+.section-title{font-size:clamp(28px,4vw,48px);font-weight:900;margin-bottom:14px;color:var(--text);letter-spacing:-1.5px}
+[data-theme="dark"] .section-title{color:#fff}
+.section-sub{font-size:16px;color:var(--text-muted);line-height:1.8;max-width:580px}
+.tc .section-sub{margin:0 auto}
+.faq-list{margin-top:48px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-size:15.5px;font-weight:500;padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;gap:16px;transition:color .2s;font-family:inherit}
+[data-theme="dark"] .faq-q{color:#fff}
+.faq-q:hover{color:var(--sky-lt)}
+.faq-icon{width:26px;height:26px;background:var(--input-bg);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;color:var(--text-muted)}
+.faq-icon svg{width:13px;height:13px;stroke-width:2.5}
+.faq-icon.open{background:var(--sky-dim);border-color:var(--border-l);color:var(--sky-lt);transform:rotate(180deg)}
+.faq-ans{overflow:hidden;transition:max-height .4s ease,opacity .3s;max-height:0;opacity:0}
+.faq-ans.open{max-height:260px;opacity:1}
+.faq-ans p{padding:0 0 22px;font-size:14.5px;color:var(--text-muted);line-height:1.8}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:linear-gradient(135deg,var(--bg-4),var(--bg-3));border-top:1px solid var(--border);padding:64px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 0%,var(--hero-glow),transparent);pointer-events:none}
+.cta-banner-inner{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.cta-banner h2{font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-1.5px;color:var(--text);margin-bottom:12px}
+[data-theme="dark"] .cta-banner h2{color:#fff}
+.cta-banner p{font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:32px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-hero{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;font-size:15px;font-weight:700;border-radius:12px;border:none;cursor:pointer;transition:all .25s;font-family:inherit;text-decoration:none}
+.btn-hero svg{width:16px;height:16px;stroke-width:2.5;flex-shrink:0}
+.bh-primary{background:linear-gradient(135deg,var(--sky-lt),var(--sky));color:#fff}
+.bh-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-sky)}
+.bh-ghost{background:var(--sky-dim);color:var(--sky-lt);border:1px solid var(--border-l)}
+.bh-ghost:hover{background:rgba(26,143,227,.2);transform:translateY(-2px)}
+.bh-wa{background:#25d366;color:#fff}
+.bh-wa:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.3)}
+
+/* ── FOOTER ── */
+.footer{padding:68px 40px 32px;background:var(--bg-page);border-top:1px solid var(--border)}
+[data-theme="light"] .footer{background:#0b1933;color:#e8f2fc}
+[data-theme="light"] .footer .f-col-title{color:rgba(255,255,255,.4)}
+[data-theme="light"] .footer .f-link{color:rgba(122,168,203,.85)}
+[data-theme="light"] .footer .f-link:hover{color:#38b6ff}
+[data-theme="light"] .footer .footer-bot{color:rgba(122,168,203,.5);border-color:rgba(255,255,255,.07)}
+[data-theme="light"] .footer .brand-desc{color:rgba(122,168,203,.7)}
+.footer-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.brand-desc{font-size:13.5px;color:var(--text-muted);margin-top:14px;max-width:280px;line-height:1.8}
+[data-theme="dark"] .brand-desc{color:#7aa8cb}
+.soc-row{display:flex;gap:8px;margin-top:18px}
+.soc-btn{width:36px;height:36px;background:var(--input-bg);border:1px solid var(--border-w);border-radius:9px;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--text-muted);cursor:pointer;text-decoration:none}
+.soc-btn:hover{background:var(--sky);border-color:var(--sky);color:#fff;transform:translateY(-2px)}
+.soc-btn svg{width:15px;height:15px;stroke-width:2}
+.f-col-title{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.13em;text-transform:uppercase;margin-bottom:16px}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-link{font-size:13.5px;color:var(--text-muted);transition:color .2s}
+.f-link:hover{color:var(--sky-lt)}
+.footer-bot{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:26px;border-top:1px solid var(--border-w);font-size:12.5px;color:var(--text-dim);flex-wrap:wrap;gap:12px}
+@media(max-width:960px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}.footer-bot{flex-direction:column;text-align:center}}
+
+/* ── MODAL (Login) ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fovr .25s ease}
+@keyframes fovr{from{opacity:0}to{opacity:1}}
+.modal-box{background:var(--card);border:1px solid var(--border-l);border-radius:var(--radius-lg);padding:40px;max-width:440px;width:100%;box-shadow:0 48px 120px rgba(0,0,0,.5);animation:mup .3s ease;position:relative}
+@keyframes mup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:all .2s}
+.modal-close:hover{color:var(--text);background:var(--bg-4)}
+.modal-close svg{width:14px;height:14px;stroke-width:2.5}
+.modal-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.modal-tag{font-size:11px;font-weight:700;color:var(--sky-lt);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;font-family:inherit}
+.modal-title{font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px}
+[data-theme="dark"] .modal-title{color:#fff}
+.modal-sub{font-size:13.5px;color:var(--text-muted);margin-bottom:26px;line-height:1.65}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px}
+.f-inp{width:100%;padding:12px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s;font-family:inherit}
+.f-inp:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-dim)}
+.f-inp::placeholder{color:var(--text-dim)}
+.f-inp-wrap{position:relative}
+.f-inp-wrap .f-inp{padding-right:44px}
+.toggle-pw{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;padding:4px;transition:color .2s}
+.toggle-pw:hover{color:var(--text)}
+.toggle-pw svg{width:16px;height:16px;stroke-width:2}
+.f-submit{width:100%;padding:13px;margin-top:4px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;border-radius:11px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:9px}
+.f-submit:hover{transform:translateY(-1px);box-shadow:var(--shadow-sky)}
+.f-submit:disabled{opacity:.6;pointer-events:none}
+.f-submit svg{width:16px;height:16px;stroke-width:2.5}
+.login-error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:9px;padding:11px 14px;font-size:13px;color:#f87171;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.login-error svg{width:15px;height:15px;stroke-width:2;flex-shrink:0}
+.login-help{text-align:center;margin-top:18px;font-size:13px;color:var(--text-muted)}
+.login-help a{color:var(--sky-lt);font-weight:600}
+.login-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text-dim);font-size:12px}
+.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--border)}
+.btn-wa-login{width:100%;padding:12px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none}
+.btn-wa-login:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-wa-login svg{width:16px;height:16px;stroke-width:2}
+
+/* ── SCROLL TOP ── */
+.scroll-top{position:fixed;bottom:26px;left:26px;width:42px;height:42px;background:var(--card);border:1px solid var(--border-l);border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--text-muted);opacity:0;pointer-events:none;box-shadow:var(--shadow)}
+.scroll-top svg{width:16px;height:16px;stroke-width:2.5}
+.scroll-top.vis{opacity:1;pointer-events:all}
+.scroll-top:hover{background:var(--sky);color:#fff;border-color:var(--sky);transform:translateY(-2px)}
+
+/* ── FADE IN ── */
+.fade-in{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links,.btn-signin,.btn-cta-nav{display:none}
+  .hbg{display:flex}
+  .contact-container{grid-template-columns:1fr}
+  .map-inner{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .channels-inner{grid-template-columns:1fr 1fr}
+  .channel-item:nth-child(2){border-right:none}
+  .channel-item:nth-child(1),.channel-item:nth-child(2){border-bottom:1px solid var(--border)}
+  .contact-main,.map-sec,.team-sec,.faq-sec,.cta-banner{padding-left:24px;padding-right:24px}
+  .f-row{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:600px){
+  .channels-inner{grid-template-columns:1fr}
+  .channel-item{border-right:none!important;border-bottom:1px solid var(--border)}
+  .channel-item:last-child{border-bottom:none}
+  .team-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- NAV -->
+<nav class="nav" :class="{sc:scrolled}">
+  <a href="index.html" class="nav-logo" style="display:flex;align-items:center;flex-shrink:0">
+    <div>
+      <div class="logo-text">SAMIS</div>
+      <div class="logo-sub">School Management</div>
+    </div>
+  </a>
+<ul class="nav-links">
+  <li><a href="index.html" class="active">Home</a></li>
+  <li><a href="about.html">About Us</a></li>
+  <li><a href="services.html">Services</a></li>
+  <li><a href="products.html">Products</a></li>
+  <li><a href="contact.html">Contact Us</a></li>
+  <li><a href="more.html">More</a></li>
+</ul>
+  </ul>
+
+    <button class="icon-btn" @click="toggleTheme" :title="theme==='dark'?'Switch to Light':'Switch to Dark'">
+      <svg v-if="theme==='dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="btn-signin" @click="openLogin">Login</button>
+<button class="btn-cta-nav" @click="openModal">Get Started Free</button>
+    <button class="hbg" :class="{open:mobOpen}" @click="mobOpen=!mobOpen"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" :class="{open:mobOpen}" @click.self="mobOpen=false">
+ <a href="index.html" @click="mobOpen=false">Home</a>
+<a href="about.html" @click="mobOpen=false">About Us</a>
+<a href="services.html" @click="mobOpen=false">Services</a>
+<a href="products.html" @click="mobOpen=false">Products</a>
+<a href="contact.html" @click="mobOpen=false">Contact Us</a>
+<a href="more.html" @click="mobOpen=false">more</a>
+  <div class="mob-sep"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button style="padding:14px;background:none;border:1.5px solid var(--border-l);color:var(--text);border-radius:11px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit" @click="openLogin;mobOpen=false">Login</button>
+    <button style="padding:14px;background:linear-gradient(135deg,var(--sky-lt),var(--sky));border:none;color:#fff;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit" @click="openModal;mobOpen=false">Get Started Free</button>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="page-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:13px;height:13px;stroke-width:2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      We reply within 24 hours
+    </div>
+    <h1>Let's talk about<br/><span class="hl">your school</span></h1>
+    <p>Book a free demo, ask a question, or just say hello. Our Kenya-based team is available Monday to Saturday, 8 AM – 5 PM EST — on WhatsApp, phone, and email. We respond to all enquiries within 24 hours.</p>
+  </div>
+</div>
+
+<!-- CONTACT CHANNELS BAR -->
+<div class="channels-bar">
+  <div class="channels-inner">
+    <a class="channel-item" href="https://wa.me/254711082779?text=Hello%20SAMIS%2C%20I'd%20like%20to%20learn%20more%20about%20your%20school%20management%20software." target="_blank" rel="noopener">
+      <div class="ch-icon" style="background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.25)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </div>
+      <div>
+        <div class="ch-label">WhatsApp</div>
+        <div class="ch-value">+254 711 082 779</div>
+        <div class="ch-sub">Fastest response · We reply within 24 hrs</div>
+      </div>
+    </a>
+    <a class="channel-item" href="tel:+254711082779">
+      <div class="ch-icon" style="background:var(--sky-dim);border-color:var(--border-l)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky-lt)" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.61 4.9 2 2 0 0 1 3.6 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 18.19"/></svg>
+      </div>
+      <div>
+        <div class="ch-label">Phone</div>
+        <div class="ch-value">+254 711 082 779</div>
+        <div class="ch-sub">Mon–Sat 8 AM–5 PM EST · +254 729 609 331</div>
+      </div>
+    </a>
+    <a class="channel-item" href="mailto:samissystems@gmail.com">
+      <div class="ch-icon" style="background:var(--gold-dim);border-color:rgba(212,160,23,.25)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      </div>
+      <div>
+        <div class="ch-label">Email</div>
+        <div class="ch-value">samissystems@gmail.com</div>
+        <div class="ch-sub">Reply within 24 hours</div>
+      </div>
+    </a>
+    <a class="channel-item" href="https://samis.co.ke" target="_blank" rel="noopener">
+      <div class="ch-icon" style="background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.25)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <div class="ch-label">Web Portal</div>
+        <div class="ch-value">samis.co.ke</div>
+        <div class="ch-sub">Access your school dashboard</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN CONTACT SECTION -->
+<div class="contact-main">
+  <div class="contact-container">
+
+    <!-- LEFT: Info -->
+    <div>
+      <div class="fade-in">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="contact-title">We're right here,<br/>ready to help.</h2>
+        <p class="contact-sub">Whether you want to book a demo, ask a technical question, or just find out if SAMIS is right for your school — our team is based in Kenya and knows your context inside out.</p>
+      </div>
+
+      <div class="contact-cards fade-in d1">
+        <a class="ccard" href="https://wa.me/254711082779?text=Hello%20SAMIS%2C%20I'd%20like%20to%20book%20a%20free%20demo%20for%20my%20school." target="_blank" rel="noopener">
+          <div class="ccard-icon" style="background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.25)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="ccard-body">
+            <div class="ccard-title">WhatsApp us directly</div>
+            <div class="ccard-value">+254 711 082 779</div>
+            <div class="ccard-sub">Fastest way to reach us · instant response</div>
+          </div>
+          <div class="ccard-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+        </a>
+        <a class="ccard" href="mailto:samissystems@gmail.com">
+          <div class="ccard-icon" style="background:var(--sky-dim);border-color:var(--border-l)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky-lt)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          </div>
+          <div class="ccard-body">
+            <div class="ccard-title">Email our team</div>
+            <div class="ccard-value">samissystems@gmail.com</div>
+            <div class="ccard-sub">For detailed enquiries · reply within 24 hours</div>
+          </div>
+          <div class="ccard-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+        </a>
+        <a class="ccard" href="mailto:samissystems@gmail.com">
+          <div class="ccard-icon" style="background:var(--gold-dim);border-color:rgba(212,160,23,.25)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="ccard-body">
+            <div class="ccard-title">Technical Support</div>
+            <div class="ccard-value">samissystems@gmail.com</div>
+            <div class="ccard-sub">For existing customers needing help</div>
+          </div>
+          <div class="ccard-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+        </a>
+        <a class="ccard" href="mailto:samissystems@gmail.com">
+          <div class="ccard-icon" style="background:var(--green-dim);border-color:rgba(24,184,122,.25)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="ccard-body">
+            <div class="ccard-title">Sales Enquiries</div>
+            <div class="ccard-value">samissystems@gmail.com</div>
+            <div class="ccard-sub">Pricing, custom quotes &amp; procurement</div>
+          </div>
+          <div class="ccard-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></div>
+        </a>
+      </div>
+
+      <!-- Office Info -->
+      <div class="office-box fade-in d2">
+        <div class="office-title">Our Office</div>
+        <div class="office-details">
+          <div class="od-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.61 4.9 2 2 0 0 1 3.6 2.69h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 18.19"/></svg>
+            <span>+254 711 082 779 &nbsp;·&nbsp; +254 729 609 331</span>
+          </div>
+          <div class="od-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            <span>samissystems@gmail.com</span>
+          </div>
+          <div class="od-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            <span>Monday – Saturday: 8:00 AM – 5:00 PM EST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hours -->
+      <div class="hours-box fade-in d3">
+        <div class="hours-header">Support Hours</div>
+        <div class="hours-row" v-for="h in hours" :key="h.day">
+          <span class="hours-day">{{ h.day }}</span>
+          <span class="hours-time" :class="h.status">{{ h.time }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="fade-in d1">
+      <div class="form-card">
+        <!-- Tabs -->
+        <div class="form-tabs">
+          <button class="ftab" :class="{on:activeTab==='demo'}" @click="activeTab='demo';formDone=false">📅 Book a Demo</button>
+          <button class="ftab" :class="{on:activeTab==='support'}" @click="activeTab='support';formDone=false">🛠 Get Support</button>
+          <button class="ftab" :class="{on:activeTab==='general'}" @click="activeTab='general';formDone=false">✉️ General</button>
+        </div>
+
+        <!-- Success State -->
+        <div class="success-box" v-if="formDone">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+          </div>
+          <h3>Message Sent!</h3>
+          <p>{{ successMsg }}</p>
+          <button class="btn-done" @click="formDone=false">Send Another →</button>
+        </div>
+
+        <!-- Demo Form -->
+        <div v-if="!formDone && activeTab==='demo'">
+          <div class="form-head">
+            <div class="form-head-tag">Free Demo Request</div>
+            <div class="form-head-title">See SAMIS live in action</div>
+            <div class="form-head-sub">Fill in your details and our team will WhatsApp you within 24 hours to schedule your free 30-minute demo.</div>
+          </div>
+          <div class="f-row">
+            <div class="fg"><label class="fl">School Name *</label><input class="f-inp" v-model="demoForm.school" placeholder="e.g. Alliance High School" maxlength="120"/></div>
+            <div class="fg"><label class="fl">County *</label><input class="f-inp" v-model="demoForm.county" placeholder="e.g. Kiambu" maxlength="60"/></div>
+          </div>
+          <div class="f-row">
+            <div class="fg"><label class="fl">Your Name *</label><input class="f-inp" v-model="demoForm.name" placeholder="Principal / Bursar / IT Admin" maxlength="80"/></div>
+            <div class="fg"><label class="fl">WhatsApp Number *</label><input class="f-inp" v-model="demoForm.phone" placeholder="07XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+          </div>
+          <div class="fg">
+            <label class="fl">Module of Interest</label>
+            <select class="f-inp" v-model="demoForm.module">
+              <option value="">Select module...</option>
+              <option>Academics (8-4-4)</option>
+              <option>Academics (CBC)</option>
+              <option>Academics (Both 8-4-4 and CBC)</option>
+              <option>Finance</option>
+              <option>Inventory</option>
+              <option>Full Suite (All 3 Modules)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl">School Type</label>
+            <select class="f-inp" v-model="demoForm.schoolType">
+              <option value="">Select type...</option>
+              <option>National School</option>
+              <option>Extra-County School</option>
+              <option>County School</option>
+              <option>Sub-County School</option>
+              <option>Private School</option>
+              <option>Primary School</option>
+              <option>Junior Secondary School (JSS)</option>
+            </select>
+          </div>
+          <button class="f-submit" @click="submitDemo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Send Demo Request via WhatsApp →
+          </button>
+        </div>
+
+        <!-- Support Form -->
+        <div v-if="!formDone && activeTab==='support'">
+          <div class="form-head">
+            <div class="form-head-tag">Technical Support</div>
+            <div class="form-head-title">How can we help you?</div>
+            <div class="form-head-sub">Describe your issue and we'll get back to you via WhatsApp with a fix. For urgent issues, WhatsApp us directly.</div>
+          </div>
+          <div class="f-row">
+            <div class="fg"><label class="fl">School Name *</label><input class="f-inp" v-model="supportForm.school" placeholder="Your school name" maxlength="120"/></div>
+            <div class="fg"><label class="fl">Your Name *</label><input class="f-inp" v-model="supportForm.name" placeholder="Your name" maxlength="80"/></div>
+          </div>
+          <div class="f-row">
+            <div class="fg"><label class="fl">WhatsApp Number *</label><input class="f-inp" v-model="supportForm.phone" placeholder="07XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+            <div class="fg">
+              <label class="fl">Module Affected</label>
+              <select class="f-inp" v-model="supportForm.module">
+                <option value="">Select module...</option>
+                <option>SAMIS Finance (Server)</option>
+                <option>SAMIS Finance (Client)</option>
+                <option>SAMIS Inventory</option>
+                <option>SAMIS Mobile App</option>
+                <option>SAMIS Web Portal</option>
+                <option>Installation / Setup</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">Describe the Issue *</label>
+            <textarea class="f-inp" v-model="supportForm.issue" placeholder="Describe what happened, what you were trying to do, and any error messages you see..." maxlength="1000" style="min-height:120px"></textarea>
+          </div>
+          <button class="f-submit" @click="submitSupport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/><polyline points="7,10 12,15 17,10"/></svg>
+            Send Support Request →
+          </button>
+          <div class="form-divider">or reach us directly</div>
+          <a class="wa-btn" href="https://wa.me/254711082779?text=Hello%20SAMIS%20Support%2C%20I%20need%20help%20with%20a%20technical%20issue." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp Support Directly
+          </a>
+        </div>
+
+        <!-- General Form -->
+        <div v-if="!formDone && activeTab==='general'">
+          <div class="form-head">
+            <div class="form-head-tag">General Enquiry</div>
+            <div class="form-head-title">Say hello — we don't bite</div>
+            <div class="form-head-sub">Partnerships, media, reseller enquiries, or anything else — send us a message and we'll get back to you.</div>
+          </div>
+          <div class="f-row">
+            <div class="fg"><label class="fl">Your Name *</label><input class="f-inp" v-model="generalForm.name" placeholder="Your full name" maxlength="80"/></div>
+            <div class="fg"><label class="fl">Email *</label><input class="f-inp" v-model="generalForm.email" placeholder="your@email.com" maxlength="120" inputmode="email"/></div>
+          </div>
+          <div class="f-row">
+            <div class="fg"><label class="fl">Phone (Optional)</label><input class="f-inp" v-model="generalForm.phone" placeholder="07XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+            <div class="fg">
+              <label class="fl">Subject</label>
+              <select class="f-inp" v-model="generalForm.subject">
+                <option value="">Select subject...</option>
+                <option>Partnership / Reseller Enquiry</option>
+                <option>Media / Press</option>
+                <option>Feedback / Suggestion</option>
+                <option>Pricing &amp; Procurement</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">Message *</label>
+            <textarea class="f-inp" v-model="generalForm.message" placeholder="What's on your mind?" maxlength="1000" style="min-height:110px"></textarea>
+          </div>
+          <button class="f-submit" @click="submitGeneral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+            Send Message →
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- URGENT ISSUE FORM -->
+<div class="contact-main" style="padding-top:64px;padding-bottom:0;background:var(--bg-2);border-top:1px solid var(--border)">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="fade-in tc" style="margin-bottom:40px">
+      <div class="section-label" style="justify-content:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Urgent Issues
+      </div>
+      <h2 class="section-title">Got an urgent system issue?</h2>
+      <p class="section-sub" style="margin:0 auto">If you have a critical problem with our system, fill the form below and our team will prioritise your case and respond within 24 hours.</p>
+    </div>
+
+    <div class="form-card fade-in d1" style="margin-bottom:80px">
+      <div class="form-head">
+        <div class="form-head-tag">Urgent Support Request</div>
+        <div class="form-head-title">Tell us what's going wrong</div>
+        <div class="form-head-sub">Please provide as much detail as possible so we can resolve your issue quickly.</div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">School Name *</label><input class="f-inp" v-model="urgentForm.school" placeholder="Your school name" maxlength="120"/></div>
+        <div class="fg"><label class="fl">Full Name *</label><input class="f-inp" v-model="urgentForm.name" placeholder="Your full name" maxlength="80"/></div>
+      </div>
+      <div class="f-row">
+        <div class="fg"><label class="fl">Phone Number *</label><input class="f-inp" v-model="urgentForm.phone" placeholder="+254 7XX XXX XXX" maxlength="15" inputmode="tel"/></div>
+        <div class="fg"><label class="fl">Email Address *</label><input class="f-inp" v-model="urgentForm.email" placeholder="your@email.com" maxlength="120" inputmode="email"/></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Brief Message about Your Issue *</label>
+        <textarea class="f-inp" v-model="urgentForm.message" placeholder="Describe the issue you are experiencing — what happened, what you were doing, and any error messages..." maxlength="1000" style="min-height:130px"></textarea>
+      </div>
+      <div v-if="urgentDone" style="background:var(--green-dim);border:1px solid rgba(24,184,122,.3);border-radius:11px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--green)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px;height:18px;flex-shrink:0;stroke-width:2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+        <span>Your urgent request has been submitted. We will reach out within 24 hours.</span>
+      </div>
+      <button class="f-submit" @click="submitUrgent" v-if="!urgentDone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 2L11 13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+        Submit Urgent Request →
+      </button>
+      <button class="f-submit" @click="urgentDone=false" v-else style="background:var(--input-bg);color:var(--text-muted);box-shadow:none">
+        Submit Another Request
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CORE VALUES -->
+<div class="team-sec" style="background:var(--bg-page)">
+  <div class="team-inner">
+    <div class="fade-in tc">
+      <div class="section-label" style="justify-content:center">Who We Are</div>
+      <h2 class="section-title">Core values &amp; principles<br/>that drive us</h2>
+      <p class="section-sub" style="margin:0 auto;margin-bottom:0">Everything we build and every school we serve is guided by these principles.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px" class="fade-in d1 values-grid">
+
+      <div class="ccard" style="flex-direction:column;align-items:flex-start;padding:28px;cursor:default;transform:none">
+        <div class="ccard-icon" style="background:var(--sky-dim);border-color:var(--border-l);margin-bottom:16px;width:48px;height:48px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky-lt)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px">School-First Mindset</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75">Every decision we make starts with one question: does this make life easier for Kenyan schools? We exist to serve educators, not the other way around.</div>
+      </div>
+
+      <div class="ccard" style="flex-direction:column;align-items:flex-start;padding:28px;cursor:default;transform:none">
+        <div class="ccard-icon" style="background:var(--green-dim);border-color:rgba(24,184,122,.25);margin-bottom:16px;width:48px;height:48px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px">Reliability &amp; Trust</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75">Schools depend on us for critical operations — from fee collection to academic records. We take that responsibility seriously and build systems that schools can count on every day.</div>
+      </div>
+
+      <div class="ccard" style="flex-direction:column;align-items:flex-start;padding:28px;cursor:default;transform:none">
+        <div class="ccard-icon" style="background:var(--gold-dim);border-color:rgba(212,160,23,.25);margin-bottom:16px;width:48px;height:48px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px">Radical Transparency</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75">No hidden fees, no vague pricing, no surprise clauses. We tell you exactly what you're getting, what it costs, and what to expect — before you sign anything.</div>
+      </div>
+
+      <div class="ccard" style="flex-direction:column;align-items:flex-start;padding:28px;cursor:default;transform:none">
+        <div class="ccard-icon" style="background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.25);margin-bottom:16px;width:48px;height:48px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px">Continuous Improvement</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75">The Kenyan education landscape evolves — CBC, 8-4-4, policy changes. We evolve with it. Feedback from schools directly shapes what we build next.</div>
+      </div>
+
+      <div class="ccard" style="flex-direction:column;align-items:flex-start;padding:28px;cursor:default;transform:none">
+        <div class="ccard-icon" style="background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);margin-bottom:16px;width:48px;height:48px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px">Genuine Care</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75">We aren't just a software company — we're partners in the mission of quality education in Kenya. When your school wins, we win. When you're stuck, we don't rest until you're not.</div>
+      </div>
+
+      <div class="ccard" style="flex-direction:column;align-items:flex-start;padding:28px;cursor:default;transform:none">
+        <div class="ccard-icon" style="background:var(--sky-dim);border-color:var(--border-l);margin-bottom:16px;width:48px;height:48px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--sky-lt)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div style="font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px">Local Expertise</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.75">Built in Kenya, for Kenya. We understand M-Pesa, NEMIS, CBC, the TSC, and the real challenges school administrators face daily — because we've worked alongside them since 2013.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-inner fade-in">
+    <div class="section-label" style="justify-content:center">Ready to Start?</div>
+    <h2>Book your free demo today</h2>
+    <p>Join 500+ schools already running smarter with SAMIS. A demo takes just 30 minutes — we'll show you exactly how it works for your type of school.</p>
+    <div class="cta-btns">
+      <button class="btn-hero bh-primary" @click="activeTab='demo';formDone=false;scrollToForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Free Demo
+      </button>
+      <a class="btn-hero bh-wa" href="https://wa.me/254711082779?text=Hello%20SAMIS%2C%20I'd%20like%20to%20book%20a%20free%20demo." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp Us Now
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" :class="{vis:scrolled}" @click="goTop">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5,12 12,5 19,12"/></svg>
+</button>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="logo-text" style="font-size:26px">SAMIS</div>
+      <p class="brand-desc">Kenya's most trusted school management software since 2013. Supporting 8-4-4 and CBC across all 47 counties on mobile, web, and desktop.</p>
+      <div class="soc-row">
+        <a class="soc-btn" href="https://youtube.com/@samis" target="_blank" rel="noopener" title="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg></a>
+        <a class="soc-btn" href="https://facebook.com/samiske" target="_blank" rel="noopener" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a class="soc-btn" href="https://twitter.com/samiske" target="_blank" rel="noopener" title="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+        <a class="soc-btn" href="https://wa.me/254711082779" target="_blank" rel="noopener" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        <a class="soc-btn" href="https://instagram.com/samiske" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Products</div>
+      <ul class="f-links">
+        <li><a href="products.html" class="f-link">SAMIS Academics</a></li>
+        <li><a href="products.html" class="f-link">SAMIS Finance</a></li>
+        <li><a href="products.html" class="f-link">SAMIS Inventory</a></li>
+        <li><a href="#" class="f-link">Android Mobile App</a></li>
+        <li><a href="#" class="f-link">Web Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Company</div>
+      <ul class="f-links">
+        <li><a href="#" class="f-link">About Us</a></li>
+        <li><a href="#" class="f-link">Blog</a></li>
+        <li><a href="#" class="f-link">Documentation</a></li>
+        <li><a href="#" class="f-link">Developer API</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Support</div>
+      <ul class="f-links">
+        <li><a href="contact.html" class="f-link">Contact Us</a></li>
+        <li><a href="#" class="f-link">User Forums</a></li>
+        <li><a href="#" class="f-link">Changelog</a></li>
+        <li><a href="#" class="f-link">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Follow Us</div>
+      <ul class="f-links">
+        <li><a href="https://youtube.com/@samis" target="_blank" rel="noopener" class="f-link">YouTube</a></li>
+        <li><a href="https://facebook.com/samiske" target="_blank" rel="noopener" class="f-link">Facebook</a></li>
+        <li><a href="https://twitter.com/samiske" target="_blank" rel="noopener" class="f-link">Twitter / X</a></li>
+        <li><a href="https://wa.me/254711082779" target="_blank" rel="noopener" class="f-link">WhatsApp</a></li>
+        <li><a href="https://instagram.com/samiske" target="_blank" rel="noopener" class="f-link">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 SAMIS Software Ltd. All rights reserved.</span>
+    <span>Built for Kenyan schools — trusted across all 47 counties.</span>
+  </div>
+</footer>
+
+</div><!-- /#app -->
+
+<script>
+const { createApp, ref, reactive, onMounted, onUnmounted } = Vue;
+
+createApp({
+  setup() {
+    const scrolled = ref(false);
+    const mobOpen = ref(false);
+    const lang = ref('en');
+    const theme = ref('dark');
+    const faqOpen = ref(null);
+    const activeTab = ref('demo');
+    const formDone = ref(false);
+    const successMsg = ref('');
+    const urgentDone = ref(false);
+
+    const demoForm = reactive({ school:'', county:'', name:'', phone:'', module:'', schoolType:'' });
+    const supportForm = reactive({ school:'', name:'', phone:'', module:'', issue:'' });
+    const generalForm = reactive({ name:'', email:'', phone:'', subject:'', message:'' });
+    const urgentForm = reactive({ school:'', name:'', phone:'', email:'', message:'' });
+
+    function toggleTheme() {
+      theme.value = theme.value === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme.value);
+      localStorage.setItem('samis-theme', theme.value);
+    }
+
+    function onScroll() { scrolled.value = window.scrollY > 60; }
+    function goTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    function scrollToForm() {
+      setTimeout(() => {
+        document.querySelector('.form-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 50);
+    }
+
+    function submitDemo() {
+      if (!demoForm.school || !demoForm.name || !demoForm.phone) {
+        alert('Please fill in School Name, Your Name, and WhatsApp Number.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `Hello SAMIS Team! 👋\n\n` +
+        `I'd like to book a FREE demo.\n\n` +
+        `🏫 School: ${demoForm.school}\n` +
+        `📍 County: ${demoForm.county || 'Not specified'}\n` +
+        `👤 Name: ${demoForm.name}\n` +
+        `📱 Phone: ${demoForm.phone}\n` +
+        `📦 Module: ${demoForm.module || 'Not specified'}\n` +
+        `🏛 School Type: ${demoForm.schoolType || 'Not specified'}\n\n` +
+        `Please get in touch at your earliest convenience. Thank you!`
+      );
+      window.open(`https://wa.me/254711082779?text=${msg}`, '_blank');
+      successMsg.value = 'Your demo request has been sent on WhatsApp. Our team will contact you within 24 hours to schedule your free 30-minute demo.';
+      formDone.value = true;
+    }
+
+    function submitSupport() {
+      if (!supportForm.name || !supportForm.phone || !supportForm.issue) {
+        alert('Please fill in Your Name, WhatsApp Number, and a description of the issue.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `Hello SAMIS Support! 🛠\n\n` +
+        `I need technical help:\n\n` +
+        `🏫 School: ${supportForm.school || 'Not specified'}\n` +
+        `👤 Name: ${supportForm.name}\n` +
+        `📱 Phone: ${supportForm.phone}\n` +
+        `📦 Module: ${supportForm.module || 'Not specified'}\n\n` +
+        `Issue:\n${supportForm.issue}\n\n` +
+        `Please assist. Thank you!`
+      );
+      window.open(`https://wa.me/254711082779?text=${msg}`, '_blank');
+      successMsg.value = 'Your support request has been sent. Our technical team will reach out via WhatsApp to help resolve your issue.';
+      formDone.value = true;
+    }
+
+    function submitGeneral() {
+      if (!generalForm.name || !generalForm.email || !generalForm.message) {
+        alert('Please fill in your Name, Email, and Message.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `Hello SAMIS Team! ✉️\n\n` +
+        `General enquiry:\n\n` +
+        `👤 Name: ${generalForm.name}\n` +
+        `📧 Email: ${generalForm.email}\n` +
+        `📱 Phone: ${generalForm.phone || 'Not provided'}\n` +
+        `📋 Subject: ${generalForm.subject || 'General'}\n\n` +
+        `Message:\n${generalForm.message}\n\n` +
+        `Thank you!`
+      );
+      window.open(`https://wa.me/254711082779?text=${msg}`, '_blank');
+      successMsg.value = "Thank you for reaching out! We'll get back to you at the email address provided within 24 hours.";
+      formDone.value = true;
+    }
+
+    function submitUrgent() {
+      if (!urgentForm.school || !urgentForm.name || !urgentForm.phone || !urgentForm.email || !urgentForm.message) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `🚨 URGENT SYSTEM ISSUE\n\n` +
+        `🏫 School: ${urgentForm.school}\n` +
+        `👤 Name: ${urgentForm.name}\n` +
+        `📱 Phone: ${urgentForm.phone}\n` +
+        `📧 Email: ${urgentForm.email}\n\n` +
+        `Issue:\n${urgentForm.message}`
+      );
+      window.open(`https://wa.me/254711082779?text=${msg}`, '_blank');
+      urgentDone.value = true;
+    }
+
+    function initObserver() {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+    }
+
+    const hours = [
+      { day:'Monday',    time:'8:00 AM – 5:00 PM',  status:'open'   },
+      { day:'Tuesday',   time:'8:00 AM – 5:00 PM',  status:'open'   },
+      { day:'Wednesday', time:'8:00 AM – 5:00 PM',  status:'open'   },
+      { day:'Thursday',  time:'8:00 AM – 5:00 PM',  status:'open'   },
+      { day:'Friday',    time:'8:00 AM – 5:00 PM',  status:'open'   },
+      { day:'Saturday',  time:'8:00 AM – 5:00 PM',  status:'open'   },
+    ];
+
+    const team = [
+      { name:'Brian Odhiambo', role:'Head of Sales', init:'BO', c1:'#1a8fe3', c2:'#38b6ff' },
+      { name:'Caroline Wambua', role:'Customer Success', init:'CW', c1:'#18b87a', c2:'#34d399' },
+      { name:'David Kipchoge', role:'Technical Support', init:'DK', c1:'#7c3aed', c2:'#a78bfa' },
+      { name:'Faith Achieng', role:'Onboarding Lead', init:'FA', c1:'#d4a017', c2:'#fbbf24' },
+    ];
+
+    const faqs = [
+      { q:'How quickly will someone respond to my message?', a:'WhatsApp is our fastest channel — we typically respond within minutes during business hours. Email enquiries are responded to within 4 business hours. For urgent issues, WhatsApp is always best.' },
+      { q:'Can I just walk into your office?', a:"We welcome visitors but ask that you book in advance via WhatsApp so we can have the right team member available for you. Drop-ins are fine too but you may have a short wait. The office is in Westlands Business Park, Nairobi." },
+      { q:'I\'m not in Nairobi — can I still get a demo?', a:"Absolutely — all our demos are done online via screen share. We have clients across all 47 counties. We'll hop on a video call and show you SAMIS live on a test school. Many of our best customers we've never met in person!" },
+      { q:'Is the demo really free? No strings attached?', a:"100% free, no obligation at all. We show you how SAMIS works, answer all your questions, and if it's not right for your school, no hard feelings. We'd rather give you a great demo experience than pressure you." },
+      { q:'I already use SAMIS and need urgent technical help. What do I do?', a:"WhatsApp +254 711 082 779 immediately or email support@samis.co.ke. For existing clients, we aim to resolve critical issues within 2 hours during business hours. Describe the issue clearly and attach any error screenshots if possible." },
+    ];
+
+    onMounted(() => {
+      const saved = localStorage.getItem('samis-theme') || 'dark';
+      theme.value = saved;
+      document.documentElement.setAttribute('data-theme', saved);
+      window.addEventListener('scroll', onScroll);
+      setTimeout(initObserver, 100);
+    });
+
+    onUnmounted(() => window.removeEventListener('scroll', onScroll));
+
+    return {
+      scrolled, mobOpen, lang, theme, faqOpen, activeTab, formDone, successMsg,
+      urgentForm, urgentDone,
+      demoForm, supportForm, generalForm,
+      toggleTheme, goTop, scrollToForm,
+      submitDemo, submitSupport, submitGeneral, submitUrgent,
+      hours, team, faqs,
+    };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
